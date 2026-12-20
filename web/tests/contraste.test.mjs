@@ -9,6 +9,7 @@ const mezcla = (a, b, pa) => a.map((v, i) => v * pa + b[i] * (1 - pa)); // color
 
 const pino = [0x13, 0x3a, 0x2e], musgo = [0x3f, 0x7a, 0x5c], salvia = [0xa8, 0xc5, 0xae], crema = [0xf3, 0xef, 0xe3], lima = [0xd4, 0xe8, 0x5c];
 const musgoHondo = mezcla(musgo, pino, 0.6);
+const pinoSuave = mezcla(pino, crema, 0.76);
 
 test("los pares de texto y fondo del sitio pasan AA (4.5:1)", () => {
   const pares = {
@@ -17,6 +18,7 @@ test("los pares de texto y fondo del sitio pasan AA (4.5:1)", () => {
     "pino sobre crema (texto de las secciones claras)": [pino, crema],
     "pino sobre lima (botón de WhatsApp)": [pino, lima],
     "lima sobre pino (el botón con hover)": [lima, pino],
+    "pino suave sobre crema (el «hoy» de «Lo que cambia» en celular)": [pinoSuave, crema],
     "musgo hondo sobre crema (rótulos «Antes», «Qué armé», «Hoy»)": [musgoHondo, crema],
   };
   for (const [nombre, [a, b]] of Object.entries(pares)) assert.ok(ratio(a, b) >= 4.5, `${nombre}: ${ratio(a, b).toFixed(2)}`);

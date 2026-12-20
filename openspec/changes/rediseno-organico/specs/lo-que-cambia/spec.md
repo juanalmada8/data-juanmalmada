@@ -5,11 +5,11 @@ Explicar en una sola sección, con el lenguaje de quien no sabe de tecnología, 
 ## ADDED Requirements
 
 ### Requirement: Tabla «Hoy / Con un sistema»
-La sección `#lo-que-cambia` SHALL titularse «Lo que cambia en el día a día», con el subtítulo «Del comercio de barrio a la empresa con cientos de empleados. Si hoy lo hacés a mano, se puede automatizar.», y mostrar siete filas «Hoy» / «Con un sistema» separadas por líneas finas, sin tarjetas, íconos ni botones por fila. Los textos exactos de las siete filas SHALL ser los de `docs/specs/02-contenido.md`.
+La sección `#lo-que-cambia` SHALL titularse «Lo que cambia en el día a día», con el subtítulo «Del comercio de barrio a la empresa con cientos de empleados. Si hoy lo hacés a mano, se puede automatizar.», y mostrar cinco filas «Hoy» / «Con un sistema» separadas por líneas finas, sin tarjetas, íconos ni botones por fila. Los textos exactos de las cinco filas SHALL ser los de `docs/specs/02-contenido.md`.
 
-#### Scenario: Las siete filas
+#### Scenario: Las cinco filas
 - **WHEN** se lee la sección
-- **THEN** cubre, en este orden: turnos o pedidos por WhatsApp, las mismas preguntas, stock y clientes dispersos, presupuestos y papeles a mano, cuánto ganaste a fin de mes, reportes de empresa armados a mano y la web sin mensajes
+- **THEN** cubre, en este orden: turnos o pedidos por WhatsApp, las mismas preguntas, stock, pedidos y papeles en cuadernos y planillas, cuánto ganaste a fin de mes y reportes de empresa armados a mano
 
 #### Scenario: Escritorio
 - **WHEN** el ancho es de 768 px o más
@@ -17,7 +17,7 @@ La sección `#lo-que-cambia` SHALL titularse «Lo que cambia en el día a día»
 
 #### Scenario: Celular
 - **WHEN** el ancho es menor a 768 px
-- **THEN** cada fila apila «Hoy» arriba y «Con un sistema» abajo, con su rótulo visible, sin scroll horizontal
+- **THEN** cada fila apila el «hoy» en gris arriba, una flecha ↓ y el «con un sistema» en negrita abajo, sin repetir los rótulos «Hoy» / «Con un sistema» (quedan solo para el lector de pantalla), sin scroll horizontal
 
 #### Scenario: Lectores de pantalla
 - **WHEN** un lector de pantalla recorre la sección

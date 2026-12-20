@@ -67,8 +67,8 @@ p { text-wrap: pretty; }
 .marco { width: 100%; padding-inline: var(--margen-pagina); }
 
 /* Sección editorial: alto natural, solo aire arriba y abajo (la jerarquía la dan la tipografía y las líneas finas) */
-.editorial { padding-block: var(--space-16); }
-@media (min-width: 64rem) { .editorial { padding-block: var(--space-24); } }
+.editorial { padding-block: var(--aire-seccion); }
+@media (min-width: 64rem) { .editorial { padding-block: var(--aire-seccion-ancho); } }
 
 
 /* ---------- Botones ---------- */

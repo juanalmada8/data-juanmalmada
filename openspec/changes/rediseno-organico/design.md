@@ -42,7 +42,7 @@
    - `antes` y `queCambio` son opcionales. `queArme` es obligatorio.
    - *Alternativa:* conservar `partes` con títulos libres. Ya generó dos formatos distintos entre Oral y Staffy.
 
-5. **Los textos largos viven en `docs/specs/02-contenido.md`** y los componentes los copian literalmente: las siete filas, las seis preguntas, la carta y los tres pasos. Las specs remiten al doc para no duplicar.
+5. **Los textos largos viven en `docs/specs/02-contenido.md`** y los componentes los copian literalmente: las cinco filas, las seis preguntas, la carta y los tres pasos. Las specs remiten al doc para no duplicar.
    - La guardia de copy de `tests/copy.test.mjs` se actualiza:
      - **Sale** `gratis|sin costo`. Juanma los pide de forma explícita en el segundo mensaje («sin costo» de la charla, «Primero charlamos (gratis)»), y eso revierte la regla del 2026-11-15.
      - **Siguen** prohibidos los plazos de respuesta, `Belgrano` y `consultorios` como público.

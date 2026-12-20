@@ -12,7 +12,7 @@ Nada de esto se publica a medias: si falta el dato, el bloque no aparece en la w
 - [ ] **¿Se puede nombrar a una empresa grande** en la bajada del hero («…para empresas grandes como X»)? Hasta que lo confirmes no se nombra ninguna.
 - [ ] **¿Nombrás General Belgrano?** Hoy la web dice solo «todo el país, 100% remoto».
 - [ ] **Qué cambió, con un número o un hecho real**, de Oral y de Staffy (campo `queCambio` de cada caso). Y la frase de cada cliente (`testimonio`).
-- [ ] **El «Antes» de Staffy** (campo `antes` de `staffy.md`): cómo se manejaban las búsquedas y los candidatos antes del portal.
+- [ ] **Confirmar el «Antes» de Staffy** (campo `antes` de `staffy.md`): hoy dice «Las búsquedas y los candidatos se manejaban a mano, entre mails y planillas.», puesto por pedido tuyo el 2026-12-20; ajustalo si no es exacto.
 - [ ] **«El primero lo hice para mi hermana, que es odontóloga»**: el brief lo propone como opcional. No está en la web; en el chat habías hablado del celular de tu mamá. Decime cuál es la historia y si querés contarla.
 - [ ] **Mail con dominio propio** (`hola@juanmalmada.com`, tarea 1.7): hoy es el Gmail; se cambia en `web/src/data/sitio.ts`.
 - [ ] **Imagen para compartir** (1200×630 con el logo, el titular y tu foto): hoy se usa `og-default.png` de la marca, que todavía tiene el diseño viejo (lima, pastillas «web y apps · datos · nube»). Es lo primero que ve quien recibe tu link; conviene rehacerla apenas esté la foto.

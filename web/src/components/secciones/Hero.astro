@@ -32,7 +32,7 @@ const foto = Object.values(fotos)[0]?.default;
 </section>
 
 <style>
-  .hero { padding-block: var(--space-12) var(--space-16); }
+  .hero { padding-block: var(--space-8) var(--space-12); }
   .interior { display: grid; gap: var(--space-6); align-items: center; }
   .texto { display: grid; gap: var(--space-6); justify-items: start; align-content: center; }
   h1 { max-width: 22ch; }
@@ -49,7 +49,9 @@ const foto = Object.values(fotos)[0]?.default;
   .foto :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); }
 
   @media (min-width: 64rem) {
-    .hero { padding-block: var(--space-16) var(--space-24); }
+    .hero { padding-block: var(--space-12) var(--space-16); }
+    /* Sin foto, el texto no se estira: queda en ~760 px y el hero es más bajo, así no se abre un vacío a la derecha */
+    .hero:not(.con-foto) .texto { max-width: 47.5rem; }
     .con-foto .interior { grid-template-columns: minmax(0, 1fr) 22rem; gap: var(--space-16); }
     .con-foto .foto { order: 2; width: 100%; }
   }

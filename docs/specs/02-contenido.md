@@ -129,17 +129,15 @@ base). Sin números ni progreso. Por debajo de 768 px quedan el logo y «Escribi
 ### Lo que cambia en el día a día (`#lo-que-cambia`)
 **H2:** «Lo que cambia en el día a día». **Subtítulo:** «Del comercio de barrio a la empresa con cientos de empleados. Si hoy lo hacés a mano, se puede automatizar.»
 
-Siete filas «Hoy» / «Con un sistema», separadas por líneas finas, sin tarjetas, íconos ni botones por fila:
+Cinco filas «Hoy» / «Con un sistema», separadas por líneas finas, sin tarjetas, íconos ni botones por fila:
 
 | Hoy | Con un sistema |
 |---|---|
 | Contestás WhatsApp a cualquier hora para dar turnos o tomar pedidos. | Tus clientes reservan o piden solos y a vos te llega todo ordenado. |
 | Respondés las mismas preguntas todos los días. | Un asistente las contesta por vos, aunque estés ocupado. |
-| Stock, clientes y pedidos viven en cuadernos, planillas y chats. | Todo en un solo lugar, siempre al día. |
-| Presupuestos, certificados y papeles se arman a mano, uno por uno. | Se generan solos, con tus datos y tu logo, en un clic. |
+| Stock, pedidos, presupuestos y papeles viven en cuadernos y planillas. | Todo en un solo lugar, y lo que se repite se genera solo. |
 | Sabés cuánto ganaste recién a fin de mes, haciendo cuentas. | Lo ves en el celular cuando quieras. |
 | En tu empresa, alguien pierde horas por semana armando reportes y cruzando planillas. | Los reportes se arman solos y llegan a quien los necesita. |
-| Tenés web, pero no te escribe nadie. | Una web pensada para que te encuentren y te escriban. |
 
 Debajo (se recomienda sacarla porque el subtítulo ya lo dice; se decide viéndola en pantalla): «¿Lo tuyo es otra cosa? Si hoy lo
 hacés a mano, casi seguro que se puede automatizar. [Contámelo](WhatsApp).»
@@ -156,8 +154,8 @@ chico y enlace de texto al sitio («oral.com.ar ↗»). Ninguno se presenta como
   - **Qué armé:** una web donde los pacientes eligen día y horario solos, con confirmación y recordatorio por mail, lista de espera y un panel para que el consultorio cargue su disponibilidad.
   - **Qué cambió:** `[[FALTA: dato real]]` (solo se muestra si Juanma lo carga).
   - **Testimonio:** `[[FALTA: frase de la odontóloga]]` (solo si lo carga).
-- **Staffy** (jobs.wearestaffy.com) — *Candidatos filtrados con IA.*
-  - **Antes:** `[[FALTA: lo cuenta Juanma]]` (se oculta en producción).
+- **Staffy** (jobs.wearestaffy.com) — *Los candidatos llegan ya filtrados.*
+  - **Antes:** las búsquedas y los candidatos se manejaban a mano, entre mails y planillas. (Texto de Juanma, 2026-12-20; confirmar que es exacto.)
   - **Qué armé:** un portal de empleo para profesionales IT que conecta candidatos con empresas de Latinoamérica y Estados Unidos, con un primer filtro automático de candidatos y mails automáticos.
   - **Qué cambió** y **testimonio:** igual que en Oral.
 

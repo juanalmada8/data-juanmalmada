@@ -47,6 +47,8 @@
   /* Tonos de la misma paleta (mezclas, no colores nuevos): fondos de tarjetas y de la barra */
   --musgo-hondo: color-mix(in srgb, var(--musgo) 60%, var(--pino)); /* musgo más profundo, crema encima: 6:1 */
 
+  --pino-suave: color-mix(in srgb, var(--pino) 76%, var(--crema)); /* pino atenuado para el texto «de antes» en celular; sobre crema pasa 4,5:1 */
+
   /* Tipografía del manual */
   --font-serif: "DM Serif Display", Georgia, serif;
   --font-sans:  "Manrope", system-ui, sans-serif;
@@ -76,6 +78,8 @@
   --margen-pagina: clamp(1rem, 3.3vw, 3rem); /* el mismo margen izquierdo y derecho en barra, lectura, secciones anchas y pie */
   --tap-min: 44px;
   --espacio-seccion: clamp(2.5rem, 7vh, 4.5rem); /* entre secciones: sigue el alto de la ventana, así cada sección cabe mejor en la pantalla */
+  --aire-seccion: 2.8rem; /* aire vertical entre secciones: ≈ 30 % menos que el 4 rem (celular) y el 6 rem (escritorio) de antes */
+  --aire-seccion-ancho: 4.2rem;
   --ancho-columna: 42.5rem; /* la columna de lectura editorial (≈ 680 px), alineada a la izquierda */
   --ancho-lectura: 38rem;  /* una sola medida de lectura (≈ 46 caracteres) */
   --alto-barra: 4rem; /* alto de la barra pino (celular: ícono </j>) */

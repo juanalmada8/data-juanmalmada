@@ -1,7 +1,8 @@
 ---
 nombre: "Staffy"
 url: "https://jobs.wearestaffy.com"
-resultado: "Candidatos filtrados con IA."
+resultado: "Los candidatos llegan ya filtrados."
+antes: "Las búsquedas y los candidatos se manejaban a mano, entre mails y planillas."
 queArme: "Un portal de empleo para profesionales IT que conecta candidatos con empresas de Latinoamérica y Estados Unidos, con un primer filtro automático de candidatos y mails automáticos."
 capturas:
   - src: "../../assets/casos/staffy-escritorio.png"
