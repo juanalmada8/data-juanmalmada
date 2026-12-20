@@ -2,14 +2,14 @@
 
 ## 1. Etapa 1 — Base: datos, textos y que todo se vea
 
-- [ ] 1.1 Crear la rama `feat/rediseno-organico` desde `main`.
-- [ ] 1.2 Pasar a `docs/specs/02-contenido.md` todos los textos del brief, con los ajustes de la tabla de decisiones de design.md: hero, las siete filas de «Lo que cambia», casos, «Por dónde empezar», carta, «Cómo trabajamos», las seis preguntas, cierre, pie y 404.
-- [ ] 1.3 Centralizar en `sitio.ts` el mail, Instagram, LinkedIn, el número de WhatsApp y los mensajes `base` y `charla`. Adaptar `lib/whatsapp.ts`.
-- [ ] 1.4 Crear `BotonWhatsApp.astro`, que es el único estilo lima. Hacer que `Falta.astro` se dibuje solo en desarrollo.
-- [ ] 1.5 Sacar `data-aparece` y su CSS y JS de todo el sitio, para que el contenido se vea siempre.
-- [ ] 1.6 Barra con Casos · Quién soy · Preguntas y «Escribime», sin índice numerado ni progreso. Enlaces de texto ocultos por debajo de 768 px.
-- [ ] 1.7 Pie en una línea con el logo chico, el lema, Instagram · LinkedIn · Mail en texto y «Argentina · 100% remoto · © año», con el año calculado.
-- [ ] 1.8 Capturas a 1280 y 390 px de la barra y el pie. Revisarlas.
+- [x] 1.1 Crear la rama `feat/rediseno-organico` desde `main`.
+- [x] 1.2 Pasar a `docs/specs/02-contenido.md` todos los textos del brief, con los ajustes de la tabla de decisiones de design.md: hero, las siete filas de «Lo que cambia», casos, «Por dónde empezar», carta, «Cómo trabajamos», las seis preguntas, cierre, pie y 404.
+- [x] 1.3 Centralizar en `sitio.ts` el mail, Instagram, LinkedIn, el número de WhatsApp y los mensajes `base` y `charla`. Adaptar `lib/whatsapp.ts`.
+- [x] 1.4 Crear `BotonWhatsApp.astro`, que es el único estilo lima. Hacer que `Falta.astro` se dibuje solo en desarrollo.
+- [x] 1.5 Sacar `data-aparece` y su CSS y JS de todo el sitio, para que el contenido se vea siempre.
+- [x] 1.6 Barra con Casos · Quién soy · Preguntas y «Escribime», sin índice numerado ni progreso. Enlaces de texto ocultos por debajo de 768 px.
+- [x] 1.7 Pie en una línea con el logo chico, el lema, Instagram · LinkedIn · Mail en texto y «Argentina · 100% remoto · © año», con el año calculado.
+- [x] 1.8 Capturas a 1280 y 390 px de la barra y el pie. Revisarlas.
 
 ## 2. Etapa 2 — Hero y «Lo que cambia»
 

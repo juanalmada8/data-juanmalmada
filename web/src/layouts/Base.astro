@@ -57,14 +57,5 @@ const og = new URL(imagen, sitio.url).href;
     <WhatsAppFlotante />
     <Footer />
 
-    <script>
-      const els = document.querySelectorAll<HTMLElement>("[data-aparece]");
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver((entradas) => {
-          for (const e of entradas) if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
-        }, { threshold: 0.15 });
-        els.forEach((el) => io.observe(el));
-      } else els.forEach((el) => el.classList.add("visible"));
-    </script>
   </body>
 </html>

@@ -1,0 +1,24 @@
+---
+// El único botón de la página: WhatsApp, lima. Mismo estilo en la barra, el hero, el cierre de casos, «Por dónde empezar» y el cierre.
+// La lima es exclusiva de este botón (spec: rediseno-organico/landing «La lima como acento escaso»). El flotante del celular es el otro caso.
+import { contacto } from "../data/sitio";
+
+interface Props {
+  texto: string;
+  mensaje?: "base" | "charla";
+  /** Variante del botón en barras apretadas. */
+  compacto?: boolean;
+  class?: string;
+}
+const { texto, mensaje = "base", compacto = false, class: clase } = Astro.props;
+const href = mensaje === "charla" ? contacto.whatsappCharla : contacto.whatsapp;
+---
+<a class:list={["boton", "lima", "boton-wa", { compacto }, clase]} href={href} target="_blank" rel="noopener noreferrer">
+  {texto}<span class="sr-only"> (se abre en otra pestaña)</span>
+</a>
+
+<style>
+  .boton-wa { text-align: center; }
+  .boton-wa.compacto { min-height: var(--tap-min); padding: 0 var(--space-4); font-size: var(--fs-small); white-space: nowrap; }
+  @media (min-width: 30rem) { .boton-wa.compacto { padding: 0 var(--space-6); font-size: var(--fs-body); } }
+</style>

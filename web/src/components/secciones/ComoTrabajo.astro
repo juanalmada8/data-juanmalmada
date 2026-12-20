@@ -21,10 +21,10 @@ const noHago = [
 ---
 <section id="como-trabajo" class="seccion-ancha tema-salvia" aria-labelledby="como-trabajo-titulo">
   <div class="marco">
-    <h2 id="como-trabajo-titulo" data-aparece>Cómo trabajo.</h2>
+    <h2 id="como-trabajo-titulo">Cómo trabajo.</h2>
     <ol class="pasos">
       {pasos.map((p, i) => (
-        <li class="paso" data-aparece>
+        <li class="paso">
           <span class="num" aria-hidden="true">{i + 1}</span>
           <h3>{p.titulo}</h3>
           <p>{p.texto}</p>
@@ -32,7 +32,7 @@ const noHago = [
       ))}
     </ol>
 
-    <div class="reglas" data-aparece>
+    <div class="reglas">
       <div class="regla si">
         <h3 id="hago-titulo">Lo que hago</h3>
         <ul aria-labelledby="hago-titulo">{hago.map((t) => <li>{t}</li>)}</ul>

@@ -14,10 +14,10 @@ const barras = [34, 52, 44, 68, 60, 86]; // alturas en %, solo ilustración
 ---
 <section id="conectado" class="seccion-ancha tema-crema" aria-labelledby="conectado-titulo">
   <div class="marco">
-    <h2 id="conectado-titulo" data-aparece><span class="r">Lo que necesitás,</span> <span class="r">todo conectado en <em>un solo lugar</em>.</span></h2>
+    <h2 id="conectado-titulo"><span class="r">Lo que necesitás,</span> <span class="r">todo conectado en <em>un solo lugar</em>.</span></h2>
 
     <ul class="bento" role="list">
-      <li class="tarjeta f-pino" data-aparece>
+      <li class="tarjeta f-pino">
         <div class="visual" aria-hidden="true">
           <div class="panel">
             <div class="dias">
@@ -37,7 +37,7 @@ const barras = [34, 52, 44, 68, 60, 86]; // alturas en %, solo ilustración
         </div>
       </li>
 
-      <li class="tarjeta f-salvia" data-aparece>
+      <li class="tarjeta f-salvia">
         <div class="visual" aria-hidden="true">
           <div class="chat">
             <p class="globo cliente">¿Hacen envíos al interior?</p>
@@ -50,7 +50,7 @@ const barras = [34, 52, 44, 68, 60, 86]; // alturas en %, solo ilustración
         </div>
       </li>
 
-      <li class="tarjeta f-papel" data-aparece>
+      <li class="tarjeta f-papel">
         <div class="visual" aria-hidden="true">
           <div class="tabla">
             {pedidos.map((p) => (
@@ -64,7 +64,7 @@ const barras = [34, 52, 44, 68, 60, 86]; // alturas en %, solo ilustración
         </div>
       </li>
 
-      <li class="tarjeta f-musgo" data-aparece>
+      <li class="tarjeta f-musgo">
         <div class="visual" aria-hidden="true">
           <div class="grafico">
             {barras.map((h, i) => <span class:list={["barra", { ultima: i === barras.length - 1 }]} style={`height:${h}%`}></span>)}
@@ -78,7 +78,7 @@ const barras = [34, 52, 44, 68, 60, 86]; // alturas en %, solo ilustración
       </li>
     </ul>
 
-    <p class="otra" data-aparece><a class="link" href="#contacto">¿Lo tuyo es otra cosa? Contámelo</a></p>
+    <p class="otra"><a class="link" href="#contacto">¿Lo tuyo es otra cosa? Contámelo</a></p>
   </div>
 </section>
 

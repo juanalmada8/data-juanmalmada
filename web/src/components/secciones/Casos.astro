@@ -20,8 +20,8 @@ for (const c of casos) if (c.data.video) posters.set(c.id, (await getImage({ src
 {casos.length > 0 && (
 <section id="casos" class="seccion-ancha tema-crema" aria-labelledby="casos-titulo">
   <div class="marco">
-    <h2 id="casos-titulo" data-aparece>Cosas que <em>armé</em>.</h2>
-    <p class="lead" data-aparece>Casos reales, de un negocio chico a una plataforma para empresas. Lo tuyo puede ser otra cosa.</p>
+    <h2 id="casos-titulo">Cosas que <em>armé</em>.</h2>
+    <p class="lead">Casos reales, de un negocio chico a una plataforma para empresas. Lo tuyo puede ser otra cosa.</p>
 
     <ul class="casos">
       {casos.map((c, i) => {
@@ -31,7 +31,7 @@ for (const c of casos) if (c.data.video) posters.set(c.id, (await getImage({ src
         const antes = c.data.partes.slice(0, -1);
         const { testimonio, video } = c.data;
         return (
-        <li class:list={["caso", `f-${fondos[i % fondos.length]}`]} data-aparece>
+        <li class:list={["caso", `f-${fondos[i % fondos.length]}`]}>
           <div class:list={["captura-caso", { "con-celu": !!celu }]}>
             {c.data.capturas.length > 0
               ? <>
@@ -76,7 +76,7 @@ for (const c of casos) if (c.data.video) posters.set(c.id, (await getImage({ src
         </li>
         );
       })}
-      <li class="caso proximo f-musgo" data-aparece>
+      <li class="caso proximo f-musgo">
         <h3>El próximo puede ser el tuyo.</h3>
         <a class="boton lima flecha" href={urlWhatsApp("Hola Juanma, quiero armar algo")} target="_blank" rel="noopener noreferrer">
           Contame<span class="sr-only"> (se abre WhatsApp en otra pestaña)</span>
@@ -85,7 +85,7 @@ for (const c of casos) if (c.data.video) posters.set(c.id, (await getImage({ src
     </ul>
 
     {proyectos.length > 0 && (
-      <div class="otras" data-aparece>
+      <div class="otras">
         <h3>Y otras cosas que armé</h3>
         <ul class="lineas">
           {proyectos.map((p) => (

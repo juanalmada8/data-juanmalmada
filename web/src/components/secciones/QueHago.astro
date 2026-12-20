@@ -7,11 +7,11 @@ import { urlWhatsApp } from "../../lib/whatsapp";
 ---
 <section id="que-hago" class="seccion-ancha tema-crema" aria-labelledby="que-hago-titulo">
   <div class="marco">
-    <h2 id="que-hago-titulo" data-aparece>¿Te suena <em>alguna</em> de estas?</h2>
+    <h2 id="que-hago-titulo">¿Te suena <em>alguna</em> de estas?</h2>
 
     <ul class="tarjetas">
       {temas.map((t, i) => (
-        <li class:list={["tarjeta", `f-${t.fondo}`, { oscura: t.fondo === "pino" || t.fondo === "musgo" }]} data-aparece style={`--giro:${["var(--giro-a)", "var(--giro-b)", "var(--giro-c)"][i % 3]}`}>
+        <li class:list={["tarjeta", `f-${t.fondo}`, { oscura: t.fondo === "pino" || t.fondo === "musgo" }]} style={`--giro:${["var(--giro-a)", "var(--giro-b)", "var(--giro-c)"][i % 3]}`}>
           <h3 class="problema">{t.titulo}</h3>
           <div class="solucion">
             <p class="nombre">{t.nombre}</p>

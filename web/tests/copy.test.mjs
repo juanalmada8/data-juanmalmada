@@ -73,11 +73,23 @@ test("el hero muestra los hechos de sitio.ts y usa los canales de `redes`, en or
   assert.ok(orden.every((i) => i >= 0) && orden.every((n, i) => i === 0 || orden[i - 1] < n), "canales fuera de orden en redes");
 });
 
-test("hero, contacto y pie usan el mismo componente de redes (los cuatro canales, un solo lugar)", () => {
-  for (const [archivo, variante] of [["secciones/Hero.astro", "pastillas"], ["secciones/Contacto.astro", "tarjetas"], ["Footer.astro", "pastillas"]]) {
+test("hero y contacto usan el componente de redes (se van en las etapas 2 y 4)", () => {
+  for (const [archivo, variante] of [["secciones/Hero.astro", "pastillas"], ["secciones/Contacto.astro", "tarjetas"]]) {
     const t = readFileSync(new URL(`../src/components/${archivo}`, import.meta.url), "utf8");
     assert.ok(t.includes(`<Redes variante="${variante}"`), `${archivo} no usa <Redes variante="${variante}">`);
   }
+});
+
+test("el pie es una línea de texto con Instagram, LinkedIn y Mail tomados de `contacto`, sin íconos ni pastillas", () => {
+  const t = readFileSync(new URL("../src/components/Footer.astro", import.meta.url), "utf8");
+  for (const dato of ["contacto.instagram", "contacto.linkedin", "contacto.mail"]) assert.ok(t.includes(dato), `falta ${dato}`);
+  assert.ok(!t.includes("<Redes"), "el pie no usa el componente Redes");
+});
+
+test("la barra tiene tres enlaces de texto y el botón de WhatsApp, sin índice numerado", () => {
+  const t = readFileSync(new URL("../src/components/Header.astro", import.meta.url), "utf8");
+  for (const dato of ["casos", "quien-soy", "preguntas", "<BotonWhatsApp"]) assert.ok(t.includes(dato), `falta ${dato}`);
+  assert.doesNotMatch(t, /data-tramo|data-donde|\bn: "0\d"/);
 });
 
 test("el sitio no promete plazos de respuesta, no habla de gratis, no destaca la ciudad y no cierra el público a consultorios (pedido de Juanma, 2026-11-15)", () => {

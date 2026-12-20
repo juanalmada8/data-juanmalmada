@@ -166,12 +166,8 @@ p { text-wrap: pretty; }
   border: 0;
 }
 
-/* ---------- Movimiento: aparición sobria ---------- */
+/* ---------- Movimiento: nada aparece ni se oculta; el contenido se ve siempre ---------- */
 
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-aparece] { opacity: 0; transform: translateY(var(--space-3)); transition: opacity .5s ease, transform .5s ease; }
-  .js [data-aparece].visible { opacity: 1; transform: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

@@ -1,5 +1,5 @@
 // Datos fijos del sitio: único lugar para nombre y contacto. Sin plazos de respuesta (pedido de Juanma). Fuente: docs/specs/02-contenido.md.
-import { urlWhatsApp } from "../lib/whatsapp";
+import { MENSAJES, TELEFONO_E164, urlWhatsApp } from "../lib/whatsapp";
 
 export const sitio = {
   nombre: "Juan Martín Almada Ortiz",
@@ -13,7 +13,9 @@ export const sitio = {
 
 // Datos de contacto: una sola fuente. El orden de los canales lo define `redes`, justo abajo.
 export const contacto = {
-  whatsapp: urlWhatsApp(),
+  whatsapp: urlWhatsApp(MENSAJES.base), // mensaje base (barra, hero, cierre, flotante)
+  whatsappCharla: urlWhatsApp(MENSAJES.charla), // «Por dónde empezar»
+  telefono: TELEFONO_E164,
   instagram: "https://instagram.com/almadaortiz.dev",
   mail: "juanalmada1395@gmail.com",
   linkedin: "https://www.linkedin.com/in/juan-martin-almada-ortiz/",
