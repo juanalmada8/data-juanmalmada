@@ -72,9 +72,21 @@ test("el hero usa los años de sitio.ts, un solo botón de WhatsApp y ni redes n
   assert.doesNotMatch(hero, /<Redes|Carrusel/);
 });
 
-test("Contacto usa el componente de redes (se va en la etapa 4)", () => {
-  const t = readFileSync(new URL("../src/components/secciones/Contacto.astro", import.meta.url), "utf8");
-  assert.ok(t.includes('<Redes variante="tarjetas"'), "Contacto no usa <Redes variante=\"tarjetas\">");
+test("Instagram y LinkedIn aparecen solo en el pie (y en los datos estructurados de Base.astro); la acción de toda la página es WhatsApp", () => {
+  const dirs = ["components", "pages", "layouts"];
+  const hallados = [];
+  const ver = (dir) => {
+    for (const n of readdirSync(dir)) {
+      const ruta = join(dir, n);
+      if (statSync(ruta).isDirectory()) ver(ruta);
+      else if (n.endsWith(".astro") && !["Footer.astro", "Base.astro"].includes(n)) {
+        const t = readFileSync(ruta, "utf8");
+        if (/contacto\.(instagram|linkedin)|instagram\.com|linkedin\.com/i.test(t)) hallados.push(n);
+      }
+    }
+  };
+  for (const d of dirs) ver(new URL(`../src/${d}`, import.meta.url).pathname);
+  assert.deepEqual(hallados, [], `redes fuera del pie: ${hallados.join(", ")}`);
 });
 
 test("el pie es una línea de texto con Instagram, LinkedIn y Mail tomados de `contacto`, sin íconos ni pastillas", () => {

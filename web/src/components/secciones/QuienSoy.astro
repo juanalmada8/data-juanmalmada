@@ -1,0 +1,68 @@
+---
+// «Hola, soy Juanma»: la carta firmada (reemplaza a la nota) y, debajo, «Cómo trabajamos» en tres pasos de texto. Foto opcional a un lado
+// (src/assets/juanma/carta.*, o hero.* si es la única): sin foto, una columna y sin hueco (en desarrollo, el marcador [[FALTA]]).
+// «Más de 7 años» sale de sitio.experiencia. Textos: docs/specs/02-contenido.md. Spec: openspec/changes/rediseno-organico/specs/{quien-soy,proceso}.
+import { Image } from "astro:assets";
+import Firma from "../Firma.astro";
+import Falta from "../Falta.astro";
+import { sitio } from "../../data/sitio";
+
+const fotos = import.meta.glob<{ default: ImageMetadata }>("../../assets/juanma/{carta,hero}.{jpg,jpeg,png,webp,avif}", { eager: true });
+const clave = Object.keys(fotos).find((k) => k.includes("/carta.")) ?? Object.keys(fotos)[0];
+const foto = clave ? fotos[clave].default : undefined;
+
+const pasos = [
+  { nombre: "Charlamos.", texto: "Me contás cómo trabajás hoy. Sin costo y sin compromiso." },
+  { nombre: "Te paso una propuesta por escrito.", texto: "Qué armaría, en qué orden y cuánto sale." },
+  { nombre: "Lo armo por etapas y te lo dejo andando.", texto: "Lo vas viendo funcionar antes del final y, si querés, sigo con soporte todos los meses." },
+];
+---
+<section id="quien-soy" class="editorial tema-crema" aria-labelledby="quien-soy-titulo">
+  <div class="marco">
+    <div class:list={["carta", { "con-foto": !!foto }]}>
+      {foto
+        ? <div class="foto"><Image src={foto} alt="Juanma Almada" widths={[240, 480, 720]} sizes="(min-width: 64rem) 20rem, 60vw" loading="lazy" /></div>
+        : <Falta que="foto de Juanma para la carta" />}
+
+      <div class="texto">
+        <h2 id="quien-soy-titulo">Hola, soy Juanma</h2>
+        <p>Soy ingeniero de datos y desarrollador. Hace {sitio.experiencia} que armo sistemas: primero para empresas grandes, donde aprendí cómo se ordena un negocio que mueve miles de operaciones por día.</p>
+        <p>Hoy uso esa experiencia para negocios como el tuyo. Me escriben cosas como «quiero que los turnos se den solos», «estoy todo el día contestando lo mismo» o «no sé cuánto estoy ganando». Casi siempre la respuesta es la misma: se puede, y no hace falta que sepas nada de tecnología.</p>
+        <p>Trabajo de punta a punta y te hablo en criollo. Te digo qué conviene hacer, qué no y cuánto sale, por escrito y antes de empezar. Y cuando termino, no desaparezco.</p>
+        <p>Si hay algo en tu negocio que hoy hacés a mano, escribime y lo vemos.</p>
+        <Firma color="pino" ancho="var(--ancho-firma)" />
+      </div>
+    </div>
+
+    <div class="proceso">
+      <h3>Cómo trabajamos</h3>
+      <ol class="pasos" role="list">
+        {pasos.map((p) => (
+          <li class="paso"><strong>{p.nombre}</strong> {p.texto}</li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .carta { display: grid; gap: var(--space-8); }
+  .carta > :global(.falta) { justify-self: start; } /* marcador solo de desarrollo */
+  .texto { display: grid; gap: var(--space-4); justify-items: start; align-content: start; max-width: var(--ancho-columna); font-size: var(--fs-lead); line-height: 1.5; }
+  .texto h2 { margin-bottom: var(--space-2); }
+  .foto { width: 12rem; }
+  .foto :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); }
+
+  /* Cómo trabajamos: tres pasos de texto, sin números gigantes ni cajas */
+  .proceso { margin-top: var(--space-16); padding-top: var(--space-8); border-top: var(--borde-suave); display: grid; gap: var(--space-6); }
+  .pasos { list-style: none; padding: 0; display: grid; gap: var(--space-6); }
+  .paso { max-width: 24rem; font-size: var(--fs-body); }
+  .paso strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.15; margin-bottom: var(--space-1); }
+
+  @media (min-width: 64rem) {
+    .con-foto { grid-template-columns: 20rem minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+    .con-foto .foto { width: 100%; }
+    .pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-12); }
+    .paso { max-width: none; }
+  }
+</style>

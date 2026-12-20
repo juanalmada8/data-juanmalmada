@@ -11,7 +11,7 @@ export const sitio = {
   experiencia: "más de 7\u00a0años",
 };
 
-// Datos de contacto: una sola fuente. El orden de los canales lo define `redes`, justo abajo.
+// Datos de contacto: una sola fuente (barra, hero, casos, charla, cierre, pie y datos estructurados). WhatsApp es la única acción; Instagram y LinkedIn van solo en el pie.
 export const contacto = {
   whatsapp: urlWhatsApp(MENSAJES.base), // mensaje base (barra, hero, cierre, flotante)
   whatsappCharla: urlWhatsApp(MENSAJES.charla), // «Por dónde empezar»
@@ -20,13 +20,3 @@ export const contacto = {
   mail: "juanalmada1395@gmail.com",
   linkedin: "https://www.linkedin.com/in/juan-martin-almada-ortiz/",
 };
-
-// Los cuatro canales, siempre en este orden y siempre todos (hero, contacto y pie): un solo lugar (pedido de Juanma, 2026-11-17).
-// `detalle` solo se muestra en las tarjetas de Contacto.
-export type Red = { id: "whatsapp" | "instagram" | "linkedin" | "mail"; nombre: string; url: string; detalle: string; externa: boolean };
-export const redes: Red[] = [
-  { id: "whatsapp", nombre: "WhatsApp", url: contacto.whatsapp, detalle: "Es lo más rápido.", externa: true },
-  { id: "instagram", nombre: "Instagram", url: contacto.instagram, detalle: "Lo que voy armando.", externa: true },
-  { id: "linkedin", nombre: "LinkedIn", url: contacto.linkedin, detalle: "Mi recorrido.", externa: true },
-  { id: "mail", nombre: "Mail", url: `mailto:${contacto.mail}`, detalle: "Si preferís escribir con calma.", externa: false },
-];

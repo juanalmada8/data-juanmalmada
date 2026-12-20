@@ -32,17 +32,17 @@
 
 ## 4. Etapa 4 — Quién soy, preguntas, cierre y 404
 
-- [ ] 4.1 Crear `QuienSoy.astro`, que reemplaza a `Nota.astro` y `ComoTrabajo.astro`:
+- [x] 4.1 Crear `QuienSoy.astro`, que reemplaza a `Nota.astro` y `ComoTrabajo.astro`:
   - El h2 «Hola, soy Juanma» y los cuatro párrafos.
   - La firma con `alt="Firma de Juanma"`.
   - La foto opcional (`carta.jpg`, o `hero.jpg` si es la única).
   - «Cómo trabajamos» en tres pasos de texto.
-- [ ] 4.2 Reescribir `Preguntas.astro` con las seis preguntas, en `<details>` con líneas finas.
-- [ ] 4.3 Reescribir `Contacto.astro` como el cierre «¿Qué hacés hoy a mano?», sobre pino y centrado, con el botón y «¿Preferís mail?».
-- [ ] 4.4 Ajustar `WhatsAppFlotante.astro`: botón chico que se esconde con el cierre y el pie.
-- [ ] 4.5 404 con un solo botón, «Volver al inicio», y un enlace de texto a WhatsApp.
-- [ ] 4.6 Borrar `Nota.astro`, `ComoTrabajo.astro`, `Redes.astro` y los íconos que queden sin uso. Armar el orden final en `index.astro`.
-- [ ] 4.7 Capturas a 1280 y 390 px. Revisarlas.
+- [x] 4.2 Reescribir `Preguntas.astro` con las seis preguntas, en `<details>` con líneas finas.
+- [x] 4.3 Reescribir `Contacto.astro` como el cierre «¿Qué hacés hoy a mano?», sobre pino y centrado, con el botón y «¿Preferís mail?».
+- [x] 4.4 Ajustar `WhatsAppFlotante.astro`: botón chico que se esconde con el cierre y el pie.
+- [x] 4.5 404 con un solo botón, «Volver al inicio», y un enlace de texto a WhatsApp.
+- [x] 4.6 Borrar `Nota.astro`, `ComoTrabajo.astro`, `Redes.astro` y los íconos que queden sin uso. Armar el orden final en `index.astro`.
+- [x] 4.7 Capturas a 1280 y 390 px. Revisarlas.
 
 ## 5. Etapa 5 — SEO, tests, docs y cierre
 
