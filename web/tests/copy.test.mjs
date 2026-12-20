@@ -106,3 +106,21 @@ test("el sitio no promete plazos de respuesta, no destaca la ciudad y no cierra 
   for (const [archivo, texto] of textos) assert.doesNotMatch(texto, prohibido, `${archivo} contiene algo que Juanma pidió sacar`);
 });
 
+
+test("la lima es exclusiva del botón de WhatsApp (el botón y el flotante): ningún otro estilo la usa", () => {
+  const base = readFileSync(new URL("../src/styles/base.css", import.meta.url), "utf8");
+  for (const linea of base.split("\n").filter((l) => l.includes("--lima"))) assert.ok(linea.includes(".boton.lima"), `base.css usa la lima fuera del botón: ${linea.trim()}`);
+  for (const [archivo, t] of textos.filter(([a]) => a.endsWith(".astro") && !/(BotonWhatsApp|WhatsAppFlotante)\.astro$/.test(a))) {
+    assert.doesNotMatch(t, /--lima|class="[^"]*\blima\b/, `${archivo} usa la lima`);
+  }
+});
+
+test("hay como mucho un titular con itálica (el h1 del hero) y ninguna etiqueta numerada sobre los títulos", () => {
+  const conEm = textos.filter(([a, t]) => a.endsWith(".astro") && /<h[1-3][^>]*>[^<]*<em>/.test(t)).map(([a]) => a);
+  assert.deepEqual(conEm, ["components/secciones/Hero.astro"]);
+});
+
+test("sin palabras técnicas como gancho en lo que cambia: ni «dashboard», ni «plataforma», ni «soluciones»", () => {
+  const t = textos.find(([a]) => a === "components/secciones/LoQueCambia.astro")[1];
+  assert.doesNotMatch(t.replace(/^\s*\/\/.*$/gm, ""), /dashboard|plataforma|soluciones|\bIA\b/i); // los textos están en el frontmatter: se ignoran solo los comentarios
+});

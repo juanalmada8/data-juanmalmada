@@ -44,7 +44,7 @@ for (const c of casos) if (c.data.video) posters.set(c.id, (await getImage({ src
 
           <div class="texto">
             <p class="cliente"><span translate="no">{c.data.nombre}</span> ·
-              <a class="sitio" href={c.data.url} target="_blank" rel="noopener noreferrer" aria-label={`Visitar el sitio de ${c.data.nombre} (se abre en otra pestaña)`}>{sitioWeb} <span aria-hidden="true">↗</span></a>
+              <a class="sitio" href={c.data.url} target="_blank" rel="noopener noreferrer">{sitioWeb} <span aria-hidden="true">↗</span><span class="sr-only"> (sitio de {c.data.nombre}, se abre en otra pestaña)</span></a>
             </p>
             <h3>{c.data.resultado}</h3>
             <dl class="partes">

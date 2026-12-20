@@ -35,7 +35,7 @@ button, input { font: inherit; color: inherit; }
 
 .tema-crema  { --fondo: var(--crema);  --texto: var(--pino);  --texto-2: var(--pino);   --acento: var(--musgo); --linea: var(--pino); }
 .tema-blanco { --fondo: var(--blanco); --texto: var(--pino);  --texto-2: var(--musgo);  --acento: var(--musgo); --linea: var(--salvia); }
-.tema-pino   { --fondo: var(--pino);   --texto: var(--crema); --texto-2: var(--salvia); --acento: var(--lima);  --linea: var(--musgo); }
+.tema-pino   { --fondo: var(--pino);   --texto: var(--crema); --texto-2: var(--salvia); --acento: var(--salvia); --linea: var(--musgo); }
 .tema-salvia { --fondo: var(--salvia); --texto: var(--pino);  --texto-2: var(--pino);   --acento: var(--pino);  --linea: var(--pino); }
 [class*="tema-"] { background: var(--fondo); color: var(--texto); }
 
@@ -59,17 +59,6 @@ p { text-wrap: pretty; }
 .lead {
   font-weight: 500; /* Manrope Medium: destacados */ font-size: var(--fs-lead); line-height: 1.45; max-width: 34ch; }
 .texto-2 { color: var(--texto-2); }
-
-/* Rótulo del manual: «01 — QUÉ HAGO» */
-.rotulo {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: var(--tracking-mono);
-  text-transform: uppercase;
-  color: var(--texto-2);
-}
-.tema-pino .rotulo { color: var(--lima); }
 
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
@@ -138,12 +127,12 @@ p { text-wrap: pretty; }
   text-underline-offset: var(--space-1);
 }
 .link:hover { color: var(--musgo); }
-.tema-pino .link:hover { color: var(--lima); }
+.tema-pino .link:hover { color: var(--salvia); }
 
 /* ---------- Accesibilidad ---------- */
 
 :focus-visible { outline: 3px solid var(--musgo); outline-offset: 3px; } /* sin border-radius: el outline sigue la forma del elemento (botones pill incluidos) */
-.tema-pino :focus-visible { outline-color: var(--lima); }
+.tema-pino :focus-visible { outline-color: var(--crema); } /* la lima es solo del botón de WhatsApp */
 .tema-salvia :focus-visible, .f-salvia :focus-visible { outline-color: var(--pino); } /* musgo sobre salvia no llega a 3:1 */
 
 .saltar {
@@ -152,8 +141,9 @@ p { text-wrap: pretty; }
   top: var(--space-2);
   z-index: 100;
   padding: var(--space-2) var(--space-4);
-  background: var(--lima);
+  background: var(--crema);
   color: var(--pino);
+  border: 2px solid var(--pino);
   font-weight: 700;
   border-radius: var(--radius-pill);
   transform: translateY(-200%);

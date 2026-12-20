@@ -46,21 +46,21 @@
 
 ## 5. Etapa 5 — SEO, tests, docs y cierre
 
-- [ ] 5.1 Sumar `@astrojs/sitemap` (excluye la 404) y `public/robots.txt` con `Sitemap:`, y poner el título y la descripción nuevos.
-- [ ] 5.2 Agregar en `Base.astro` el JSON-LD `ProfessionalService` a partir de `sitio.ts`, y OG y Twitter card con `og-default.png` hasta que haya foto.
-- [ ] 5.3 Actualizar los tests:
+- [x] 5.1 Sumar `@astrojs/sitemap` (excluye la 404) y `public/robots.txt` con `Sitemap:`, y poner el título y la descripción nuevos.
+- [x] 5.2 Agregar en `Base.astro` el JSON-LD `ProfessionalService` a partir de `sitio.ts`, y OG y Twitter card con `og-default.png` hasta que haya foto.
+- [x] 5.3 Actualizar los tests:
   - Guardia de copy según design.md, decisión 5.
   - Que no haya `[[FALTA` ni `TODO` en `dist/`.
   - Como mucho cinco `.boton-wa` y la lima solo en ese botón.
   - Que Instagram y LinkedIn aparezcan solo en el pie.
   - Contraste del texto chico sobre salvia y sobre pino.
-- [ ] 5.4 Actualizar los docs:
+- [x] 5.4 Actualizar los docs:
   - `01-marca.md`: la lima exclusiva, la itálica una vez, las líneas finas y sin tarjetas.
   - `03-arquitectura.md`: registro de decisiones, incluida la reversión de «gratis» y «sin costo».
   - `04-calidad.md`.
   - `pendientes-juanma.md`: fotos, Mercado Libre, ciudad, cifras y testimonios, el «Antes» de Staffy, la hermana, el mail con dominio y la analítica. Sin precio ni plazo del turnero.
   - `AGENTS.md`, si cambian los comandos.
-- [ ] 5.5 Verificar:
+- [x] 5.5 Verificar:
   - `npm run check`, `npm test` y `npm run build`.
   - axe a 390, 768 y 1280, con y sin movimiento reducido.
   - Lighthouse móvil de 95 o más en las cuatro categorías.

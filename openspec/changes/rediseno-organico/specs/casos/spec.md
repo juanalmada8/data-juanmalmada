@@ -28,7 +28,7 @@ Cada caso SHALL contarse con tres partes visibles, siempre con los mismos rótul
 - **THEN** en producción esa parte no se dibuja y en desarrollo se ve `[[FALTA: …]]`
 
 ### Requirement: Cada caso se titula por el resultado
-El esquema de casos SHALL exigir un campo `resultado` (texto no vacío) que es el título (`h3`) del bloque: «Los pacientes reservan solos.» (Oral) y «Candidatos filtrados con IA.» (Staffy). El nombre del cliente SHALL ir en texto chico arriba del título, junto a un enlace de texto al sitio («oral.com.ar ↗») con `aria-label` «Visitar el sitio de {nombre} (se abre en otra pestaña)».
+El esquema de casos SHALL exigir un campo `resultado` (texto no vacío) que es el título (`h3`) del bloque: «Los pacientes reservan solos.» (Oral) y «Candidatos filtrados con IA.» (Staffy). El nombre del cliente SHALL ir en texto chico arriba del título, junto a un enlace de texto al sitio («oral.com.ar ↗») cuyo nombre accesible contiene el texto visible y avisa que se abre en otra pestaña.
 
 #### Scenario: Título de un caso
 - **WHEN** se ve el bloque de Oral

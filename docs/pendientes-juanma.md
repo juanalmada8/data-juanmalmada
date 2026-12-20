@@ -4,6 +4,21 @@ Cosas que **solo Juanma puede decidir o proveer**. Los agentes no las resuelven 
 `[[FALTA: …]]` en el sitio y suman la pregunta acá. Al responder, mové la respuesta a la spec que corresponda
 y sacala de esta lista.
 
+## Del rediseño (2026-12-20)
+
+Nada de esto se publica a medias: si falta el dato, el bloque no aparece en la web publicada (en tu servidor local ves `[[FALTA: …]]`).
+
+- [ ] **Foto(s) tuyas**: `web/src/assets/juanma/hero.jpg` (hero) y `carta.jpg` (carta «Quién soy»; si solo hay una, se usa en las dos). Sin foto, el hero y la carta quedan en una columna.
+- [ ] **¿Se puede nombrar a una empresa grande** en la bajada del hero («…para empresas grandes como X»)? Hasta que lo confirmes no se nombra ninguna.
+- [ ] **¿Nombrás General Belgrano?** Hoy la web dice solo «todo el país, 100% remoto».
+- [ ] **Qué cambió, con un número o un hecho real**, de Oral y de Staffy (campo `queCambio` de cada caso). Y la frase de cada cliente (`testimonio`).
+- [ ] **El «Antes» de Staffy** (campo `antes` de `staffy.md`): cómo se manejaban las búsquedas y los candidatos antes del portal.
+- [ ] **«El primero lo hice para mi hermana, que es odontóloga»**: el brief lo propone como opcional. No está en la web; en el chat habías hablado del celular de tu mamá. Decime cuál es la historia y si querés contarla.
+- [ ] **Mail con dominio propio** (`hola@juanmalmada.com`, tarea 1.7): hoy es el Gmail; se cambia en `web/src/data/sitio.ts`.
+- [ ] **Imagen para compartir** (1200×630 con el logo, el titular y tu foto): hoy se usa `og-default.png` de la marca.
+- [ ] **Analítica por clic en WhatsApp** (opcional, otro cambio): Cloudflare Web Analytics no pone cookies.
+- [ ] **Revisá en pantalla** el rediseño completo (tarea 5.8 de `openspec/changes/rediseno-organico`) y la línea «¿Lo tuyo es otra cosa?» de «Lo que cambia», que recomiendo sacar.
+
 ## Decisiones abiertas
 
 1. **Dirección de correo.** Propuesta: `hola@juanmalmada.com`. Lo vemos más adelante (tarea 1.7).
@@ -33,8 +48,6 @@ y sacala de esta lista.
   empresas). Con 5 o 6 líneas la web comunica «hago lo que sea» sin un titular. No se inventan. Se cargan en
   `web/src/data/proyectos.ts`; mientras esté vacío, la grilla no se muestra.
 - [ ] **Dos tonos nuevos, mezclas de tu paleta** (propuesta): `--papel` (crema + 30 % salvia) para una tarjeta y `--musgo-hondo` (musgo + 40 % pino) para dos tarjetas y el marco «años de oficio» del hero, porque crema sobre musgo puro no llega a 4.5:1. Confirmar o pedir otra cosa.
-- [ ] **«Lo que hago / Lo que no hago»** (idea de Humaan): los textos los redacté yo como compromisos de cualquier profesional serio; revisalos, cambialos o sumá los tuyos (con tu humor). Están en `web/src/components/secciones/ComoTrabajo.astro`. También el manifiesto de «¿Qué necesitás?» y las palabras que rotan en el cierre. Dejé **fuera**, hasta que lo valides, dos compromisos con peso: «Usar tus datos para otra cosa que no sea tu proyecto» (protección de datos, clínicas y RRHH) y «Esconder cómo funciona lo que armo» (transparencia/código); si querés alguno, decime cómo lo querés prometer.
-- [ ] **La nota firmada** la escribí con tus palabras del chat: revisala y cambiá lo que no suene a vos (`web/src/components/secciones/Nota.astro`).
 - [ ] **Integraciones que hacés de verdad** (WhatsApp, Mercado Pago, Google Calendar…) para un bloque «funciona con lo que ya usás».
 - [ ] Más casos reales: clínicas y empresas de RRHH (hay experiencia, falta elegir qué contar).
 - [ ] Si «Fuera del código» (hockey, cocina, rock nacional, viajes) vuelve en otra versión: hoy quedó afuera por el tope de 5 secciones.
