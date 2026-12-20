@@ -220,46 +220,49 @@ hermana, y el mail con dominio propio.
 
 ## Migración del contenido actual
 
-Se lleva **casi todo** lo del `index.html` actual. Cambia la voz, no la sustancia.
+Se llevó **casi todo** lo del `index.html` viejo. Cambia la voz, no la sustancia. Dónde quedó cada cosa en la web de hoy (rediseño del 2026-12-20):
 
-| Hoy | Va a |
+| Antes | Ahora |
 |---|---|
-| Hero «control y previsibilidad» | Bajada del hero y el «qué te ahorra» de cada servicio |
-| Resultados: seguimiento diario, proceso estandarizado, decisión informada | 2. Qué hago → «Dashboards y análisis» |
-| Soluciones: reportería, integración de fuentes, alertas | 2. Qué hago → «Dashboards y análisis». Cada «Aplicable cuando…» se vuelve pregunta: «¿Armás el reporte a mano todos los lunes?» |
-| Método de 4 pasos | 6. Cómo trabajo |
-| Experiencia: Mercado Libre · Cencosud · Ualá · Naranja X | **No va.** Decisión de Juanma: no se nombran. |
-| Sobre mí + «convertir datos dispersos en un sistema de gestión confiable» | 7. Hola, soy Juanma, reescrito |
-| Contacto: mail, WhatsApp, LinkedIn | 8. Contacto + formulario |
-| «Respuesta en menos de 24h hábiles» | (quitado el 2026-11-15: no se promete un plazo) |
+| Hero «control y previsibilidad» | Bajada del hero y la tabla «Lo que cambia en el día a día» |
+| Resultados y soluciones (seguimiento diario, reportería, integración de fuentes, alertas) | Filas «Lo que cambia»: cuánto ganaste a fin de mes, reportes que se arman solos, todo en un solo lugar |
+| Método de 4 pasos | «Cómo trabajamos», tres pasos de texto dentro de «Quién soy» |
+| Experiencia: Mercado Libre · Cencosud · Ualá · Naranja X | **No va.** No se nombran empresas hasta que Juanma lo confirme (hoy: «empresas grandes») |
+| Sobre mí + «convertir datos dispersos en un sistema de gestión confiable» | «Hola, soy Juanma» (la carta, `#quien-soy`) |
+| Contacto: mail, WhatsApp, LinkedIn | WhatsApp en todos los botones; Instagram, LinkedIn y mail en el pie; el mail también en el cierre |
+| «Respuesta en menos de 24h hábiles» | Quitado el 2026-11-15: no se promete un plazo |
 | Footer «Buenos Aires, Argentina» | «Argentina · 100% remoto» |
 
 ## Plantilla de caso (`web/src/content/casos/<id>.md`)
 
-Un caso = un archivo + sus capturas. El esquema está en `web/src/content.config.ts` y **falla el build** si falta un campo.
+Un caso = un archivo + sus capturas. El esquema está en `web/src/content.config.ts` y **falla el build** si falta un campo obligatorio.
 
 ```yaml
 nombre: "Oral Odontología Familiar"
 url: "https://oral.com.ar"              # sitio real; abre en otra pestaña
-partes:                                  # todos los casos: «En detalle» (en «Ver más») y «Qué armé» (la que se destaca, un resumen corto)
-  - titulo: "En detalle"
-    texto: "Un consultorio odontológico que coordinaba los turnos por mensaje de texto y con una agenda en papel."
-  - titulo: "Qué armé"
-    texto: "Una web donde los pacientes reservan solos, con confirmación y recordatorio por mail, y un panel para el consultorio."
-capturas:                                # reales; vacío = placeholder visible [[FALTA]]
-  - src: "../../assets/oral-turnos.png"
-    alt: "Pantalla de reserva de turnos de Oral"   # obligatorio
-    marco: celu                          # celu | ventana (marco decorativo)
+resultado: "Los pacientes reservan solos."   # título del caso (h3)
+antes: "Los turnos se coordinaban por mensaje de texto y con una agenda en papel."   # opcional
+queArme: "Una web donde los pacientes eligen día y horario solos, con confirmación y recordatorio por mail, lista de espera y un panel para que el consultorio cargue su disponibilidad."   # obligatorio
+queCambio: "…"                           # opcional: un dato real que Juanma confirme; si falta, no se muestra
+testimonio: { texto: "…", autor: "…", rol: "…" }   # opcional
+capturas:                                # reales; vacío = placeholder visible en desarrollo
+  - src: "../../assets/casos/oral-escritorio.png"
+    alt: "Portada de oral.com.ar con el botón para reservar un turno"   # obligatorio
+    marco: ventana                       # celu | ventana (marco decorativo)
 orden: 1
 publicado: true                          # false = no aparece
 ```
 
 Reglas: solo lo que Juanma contó; sin métricas, ahorros ni testimonios que no estén confirmados; capturas sin datos
 de personas (anonimizar antes de subir). `npm run build` lista en consola las capturas que faltan (`[FALTA] captura de …`).
-Agregar un caso nuevo = crear su archivo; aparece como una tarjeta más, sin tocar componentes.
+Agregar un caso nuevo = crear su archivo; aparece como un bloque más, sin tocar componentes. Todo el texto del caso se ve
+a la vez (sin «Ver más»); las partes sin dato no se dibujan en producción.
 
 ## SEO y metadatos
 
-- Title home: «Juan Martín Almada Ortiz · Sistemas a medida» (≤ 60 caracteres).
-- Description: «Sistemas a medida, bots con inteligencia artificial, webs y tableros con tus datos. Para que tu negocio sea más simple y esté bajo control.» (≤ 155 caracteres).
-- OG image propia por página (1200×630), con la marca.
+- Title home: «Juanma Almada · Sistemas para que tu negocio funcione solo» (≤ 60 caracteres).
+- Description: «Turnos online, asistentes que contestan por vos y tus números en el celular, hechos a medida por un ingeniero de datos. Todo el país, 100% remoto.» (≤ 160 caracteres; la del brief era más larga y se acortó).
+- Canónico a `https://juanmalmada.com/`; la 404 va con `noindex` y sin canónico.
+- `sitemap-index.xml` (con `@astrojs/sitemap`, sin la 404) y `robots.txt` con la línea `Sitemap:`.
+- JSON-LD `ProfessionalService` en la home (nombre, url, `areaServed` AR, teléfono y `sameAs` con Instagram y LinkedIn, todo desde `sitio.ts`).
+- OG image 1200×630: hoy `og-default.png` de la marca (todavía con el diseño viejo); la nueva, con el logo, el titular y la foto, queda pendiente (ver `docs/pendientes-juanma.md`).

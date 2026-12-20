@@ -84,7 +84,7 @@ for (const c of casos) if (c.data.video) posters.set(c.id, (await getImage({ src
       </div>
     )}
 
-    <div class="cierre">
+    <div class="cierre" data-sin-flotante>
       <p class="proximo">El próximo puede ser el tuyo.</p>
       <BotonWhatsApp texto="Contame qué hacés a mano" class="flecha" />
     </div>
@@ -104,8 +104,8 @@ for (const c of casos) if (c.data.video) posters.set(c.id, (await getImage({ src
   .captura-caso :global(.captura) { box-shadow: 0 0 0 1px color-mix(in srgb, var(--pino) 25%, transparent); }
 
   .texto { display: grid; gap: var(--space-4); align-content: start; max-width: 36rem; }
-  .cliente { font-size: var(--fs-small); font-weight: 700; }
-  .sitio { margin-left: var(--space-1); text-underline-offset: var(--space-1); text-decoration-thickness: 2px; }
+  .cliente { display: flex; flex-wrap: wrap; align-items: center; font-size: var(--fs-small); font-weight: 700; }
+  .sitio { display: inline-flex; align-items: center; min-height: var(--tap-min); margin-left: var(--space-1); text-underline-offset: var(--space-1); text-decoration-thickness: 2px; }
   .sitio:hover { color: var(--musgo-hondo); }
   .texto h3 { font-size: var(--fs-tarjeta); line-height: 1; letter-spacing: -.02em; }
   .partes { display: grid; gap: var(--space-4); }

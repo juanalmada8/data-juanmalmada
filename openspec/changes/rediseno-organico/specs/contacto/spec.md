@@ -53,14 +53,14 @@ El pie SHALL ser una sola línea (que puede partirse en el celular) con el logo 
 - **THEN** no hay ninguno
 
 ### Requirement: Botón flotante de WhatsApp
-En celular y tablet (menos de 64 rem de ancho) SHALL haber un botón chico fijo abajo a la derecha (fondo lima, texto pino, «WhatsApp», respetando `env(safe-area-inset-bottom)`, de al menos 44 px de alto) que abre WhatsApp con el mensaje base en otra pestaña (`rel="noopener noreferrer"` y aviso solo para lector de pantalla). SHALL aparecer recién después de pasar el hero y esconderse cuando el cierre o el pie están a la vista. Sin JavaScript queda siempre visible, con movimiento reducido no tiene transición y en escritorio no se muestra.
+En celular y tablet (menos de 64 rem de ancho) SHALL haber un botón chico fijo abajo a la derecha (fondo lima, texto pino, «WhatsApp», respetando `env(safe-area-inset-bottom)`, de al menos 44 px de alto) que abre WhatsApp con el mensaje base en otra pestaña (`rel="noopener noreferrer"` y aviso solo para lector de pantalla). SHALL aparecer recién después de pasar el hero y esconderse donde ya hay otro botón de WhatsApp a la vista: «Por dónde empezar», el cierre de casos, el cierre y el pie. Sin JavaScript queda siempre visible, con movimiento reducido no tiene transición y en escritorio no se muestra.
 
 #### Scenario: Pasar el hero
 - **WHEN** en un celular la persona baja hasta que el hero sale de la pantalla
 - **THEN** aparece el botón; sobre el hero no se ve
 
 #### Scenario: Llegar a Contacto
-- **WHEN** el cierre (o el pie) entra en la pantalla
+- **WHEN** «Por dónde empezar», el cierre de casos, el cierre o el pie entran en la pantalla
 - **THEN** el botón se esconde y deja de poder recibir el foco
 
 #### Scenario: Sin JavaScript

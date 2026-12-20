@@ -3,9 +3,9 @@ import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
 import { contacto } from "../data/sitio";
 ---
-<Base titulo="Esta página no existe · Juanma" descripcion="No encontré esa dirección. Volvé al inicio o contame tu idea.">
-  <section class="seccion tema-crema" aria-labelledby="titulo-404">
-    <div class="contenedor cuerpo">
+<Base titulo="Esta página no existe · Juanma" descripcion="No encontré esa dirección. Volvé al inicio o contame tu idea." noindex>
+  <section class="editorial tema-crema" aria-labelledby="titulo-404">
+    <div class="marco cuerpo">
       <Logo variante="pino" ancho="12rem" decorativo />
       <h1 id="titulo-404">Esta página no existe.</h1>
       <p class="lead">Pero lo que tengas en mente, seguro se puede armar.</p>
@@ -18,6 +18,7 @@ import { contacto } from "../data/sitio";
 </Base>
 
 <style>
-  .cuerpo { display: grid; gap: var(--space-4); justify-items: start; min-height: 60vh; align-content: center; }
+  .cuerpo { display: grid; gap: var(--space-4); justify-items: start; min-height: 50vh; align-content: center; }
   .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); margin-top: var(--space-2); }
+  .acciones .link { display: inline-flex; align-items: center; min-height: var(--tap-min); }
 </style>

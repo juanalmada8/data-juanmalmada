@@ -67,6 +67,6 @@
   - Sin scroll horizontal de 360 a 1920 px.
   - Captura de página completa sin bloques en blanco.
   - Página sin JavaScript.
-- [ ] 5.6 Correr el subagente `revisor-de-marca` y resolver lo que marque.
+- [x] 5.6 Correr el subagente `revisor-de-marca` y resolver lo que marque.
 - [ ] 5.7 Capturas finales a 390, 768 y 1280. Abrir el PR a `main` con las capturas, sin mergear.
 - [ ] 5.8 Juanma revisa en la vista previa del PR.

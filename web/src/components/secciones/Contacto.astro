@@ -4,7 +4,7 @@
 import BotonWhatsApp from "../BotonWhatsApp.astro";
 import { contacto } from "../../data/sitio";
 ---
-<section id="contacto" class="editorial tema-pino" aria-labelledby="contacto-titulo">
+<section id="contacto" class="editorial tema-pino" data-sin-flotante aria-labelledby="contacto-titulo">
   <div class="marco">
     <div class="cierre">
       <h2 id="contacto-titulo">¿Qué hacés hoy a mano?</h2>
@@ -21,5 +21,5 @@ import { contacto } from "../../data/sitio";
   .lead { max-width: none; }
   .cierre :global(.boton) { white-space: nowrap; }
   .mail { font-size: var(--fs-small); color: var(--salvia); }
-  .mail a { font-weight: 700; color: var(--crema); text-underline-offset: var(--space-1); }
+  .mail a { display: inline-flex; align-items: center; min-height: var(--tap-min); font-weight: 700; color: var(--crema); text-underline-offset: var(--space-1); }
 </style>

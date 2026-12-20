@@ -15,7 +15,9 @@ Nada de esto se publica a medias: si falta el dato, el bloque no aparece en la w
 - [ ] **El «Antes» de Staffy** (campo `antes` de `staffy.md`): cómo se manejaban las búsquedas y los candidatos antes del portal.
 - [ ] **«El primero lo hice para mi hermana, que es odontóloga»**: el brief lo propone como opcional. No está en la web; en el chat habías hablado del celular de tu mamá. Decime cuál es la historia y si querés contarla.
 - [ ] **Mail con dominio propio** (`hola@juanmalmada.com`, tarea 1.7): hoy es el Gmail; se cambia en `web/src/data/sitio.ts`.
-- [ ] **Imagen para compartir** (1200×630 con el logo, el titular y tu foto): hoy se usa `og-default.png` de la marca.
+- [ ] **Imagen para compartir** (1200×630 con el logo, el titular y tu foto): hoy se usa `og-default.png` de la marca, que todavía tiene el diseño viejo (lima, pastillas «web y apps · datos · nube»). Es lo primero que ve quien recibe tu link; conviene rehacerla apenas esté la foto.
+- [ ] **Capturas de los casos**: la de Oral muestra «General Belgrano» en la dirección del consultorio (es el sitio de ellos, pero la web no nombra la ciudad) y la de Staffy muestra «51 vacantes activas», un número que se desactualiza. ¿Las recortamos o las reemplazamos?
+- [ ] **«Un negocio que mueve miles de operaciones por día»** (la carta, hablando de las empresas grandes): es de tu texto, pero es una cifra cualitativa; confirmá que es cierta o la cambiamos por algo menos específico.
 - [ ] **Analítica por clic en WhatsApp** (opcional, otro cambio): Cloudflare Web Analytics no pone cookies.
 - [ ] **Revisá en pantalla** el rediseño completo (tarea 5.8 de `openspec/changes/rediseno-organico`) y la línea «¿Lo tuyo es otra cosa?» de «Lo que cambia», que recomiendo sacar.
 

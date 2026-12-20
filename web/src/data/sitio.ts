@@ -5,7 +5,6 @@ export const sitio = {
   nombre: "Juan Martín Almada Ortiz",
   corto: "Juanma",
   lema: "Un solo proveedor, todo el sistema.", // lema del manual: va en el pie
-  titular: "Todo el sistema, un solo proveedor.", // titular del hero (decisión de Juanma, 2026-10-27)
   ubicacion: "Argentina · 100% remoto", // sin ciudad ni plazos (pedido de Juanma, 2026-11-15)
   url: "https://juanmalmada.com",
   experiencia: "más de 7\u00a0años",
