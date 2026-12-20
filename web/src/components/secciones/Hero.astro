@@ -6,16 +6,24 @@
 import { Image } from "astro:assets";
 import BotonWhatsApp from "../BotonWhatsApp.astro";
 import { sitio } from "../../data/sitio";
+import { fotoPublica } from "../../lib/fotos";
 
 // La foto es opcional: se busca el archivo en el build (así «no hay foto» no rompe nada ni deja marcador en producción).
 const fotos = import.meta.glob<{ default: ImageMetadata }>("../../assets/juanma/hero.{jpg,jpeg,png,webp,avif}", { eager: true });
 const foto = Object.values(fotos)[0]?.default;
+const fotoSuelta = foto ? undefined : fotoPublica("hero"); // public/juanma-hero.jpg
+const hayFoto = !!foto || !!fotoSuelta;
 ---
-<section id="hero" class:list={["hero", "tema-pino", { "con-foto": !!foto }]} aria-labelledby="hero-titulo">
+<section id="hero" class:list={["hero", "tema-pino", { "con-foto": hayFoto }]} aria-labelledby="hero-titulo">
   <div class="marco interior">
     {foto && (
       <div class="foto">
         <Image src={foto} alt="Retrato de Juanma Almada" widths={[240, 480, 720]} sizes="(min-width: 64rem) 22rem, 9rem" loading="eager" fetchpriority="high" />
+      </div>
+    )}
+    {fotoSuelta && (
+      <div class="foto">
+        <img src={fotoSuelta} alt="Retrato de Juanma Almada" width="720" height="900" loading="eager" fetchpriority="high" decoding="async" />
       </div>
     )}
 
@@ -26,7 +34,7 @@ const foto = Object.values(fotos)[0]?.default;
         <BotonWhatsApp texto="Contame qué hacés a mano" class="flecha" />
         <a class="ver-caso" href="#casos">o mirá un caso real <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="confianza">Trabajo para todo el país, 100% remoto. Te atiendo yo, no un call center.</p>
+      <p class="confianza">Trabajo para todo el país, 100% remoto. Te atiendo yo, no un call center. La primera charla es gratis.</p>
     </div>
   </div>
 </section>

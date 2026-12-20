@@ -1,32 +1,36 @@
 ---
 // «Hola, soy Juanma»: la carta firmada (reemplaza a la nota) y, debajo, «Cómo trabajamos» en tres pasos de texto. Foto opcional a un lado
 // (src/assets/juanma/carta.*, o hero.* si es la única): sin foto, una columna y sin hueco (en desarrollo, el marcador [[FALTA]]).
-// «Más de 7 años» sale de sitio.experiencia. Textos: docs/specs/02-contenido.md. Spec: openspec/changes/rediseno-organico/specs/{quien-soy,proceso}.
+// Textos: docs/specs/02-contenido.md. Spec: openspec/changes/rediseno-organico/specs/{quien-soy,proceso}.
 import { Image } from "astro:assets";
 import Firma from "../Firma.astro";
 import Falta from "../Falta.astro";
-import { sitio } from "../../data/sitio";
+import { fotoPublica } from "../../lib/fotos";
 
 const fotos = import.meta.glob<{ default: ImageMetadata }>("../../assets/juanma/{carta,hero}.{jpg,jpeg,png,webp,avif}", { eager: true });
 const clave = Object.keys(fotos).find((k) => k.includes("/carta.")) ?? Object.keys(fotos)[0];
 const foto = clave ? fotos[clave].default : undefined;
+const fotoSuelta = foto ? undefined : fotoPublica("carta"); // public/juanma-carta.jpg
+const hayFoto = !!foto || !!fotoSuelta;
 
 const pasos = [
-  { nombre: "Charlamos.", texto: "Me contás cómo trabajás hoy. Sin costo y sin compromiso." },
+  { nombre: "Charlamos.", texto: "Me contás cómo trabajás hoy. La primera charla es gratis." },
   { nombre: "Te paso una propuesta por escrito.", texto: "Qué armaría, en qué orden y cuánto sale." },
   { nombre: "Lo armo por etapas y te lo dejo andando.", texto: "Lo vas viendo funcionar antes del final y, si querés, sigo con soporte todos los meses." },
 ];
 ---
 <section id="quien-soy" class="editorial tema-crema" aria-labelledby="quien-soy-titulo">
   <div class="marco">
-    <div class:list={["carta", { "con-foto": !!foto }]}>
+    <div class:list={["carta", { "con-foto": hayFoto }]}>
       {foto
         ? <div class="foto"><Image src={foto} alt="Juanma Almada" widths={[240, 480, 720]} sizes="(min-width: 64rem) 20rem, 60vw" loading="lazy" /></div>
-        : <Falta que="foto de Juanma para la carta" />}
+        : fotoSuelta
+          ? <div class="foto"><img src={fotoSuelta} alt="Juanma Almada" width="720" height="900" loading="lazy" decoding="async" /></div>
+          : <Falta que="foto de Juanma para la carta" />}
 
       <div class="texto">
         <h2 id="quien-soy-titulo">Hola, soy Juanma</h2>
-        <p>Soy ingeniero de datos y desarrollador. Hace {sitio.experiencia} que armo sistemas: primero para empresas grandes, donde aprendí cómo se ordena un negocio que mueve miles de operaciones por día.</p>
+        <p>Soy ingeniero de datos y desarrollador. Antes de trabajar por mi cuenta pasé años en empresas grandes, armando los sistemas que ordenan negocios que mueven miles de operaciones por día.</p>
         <p>Hoy uso esa experiencia para negocios como el tuyo. Me escriben cosas como «quiero que los turnos se den solos», «estoy todo el día contestando lo mismo» o «no sé cuánto estoy ganando». Casi siempre la respuesta es la misma: se puede, y no hace falta que sepas nada de tecnología.</p>
         <p>Trabajo de punta a punta y te hablo en criollo. Te digo qué conviene hacer, qué no y cuánto sale, por escrito y antes de empezar. Y cuando termino, no desaparezco.</p>
         <p>Si hay algo en tu negocio que hoy hacés a mano, escribime y lo vemos.</p>

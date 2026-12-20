@@ -8,7 +8,7 @@ y sacala de esta lista.
 
 Nada de esto se publica a medias: si falta el dato, el bloque no aparece en la web publicada (en tu servidor local ves `[[FALTA: …]]`).
 
-- [ ] **Foto(s) tuyas**: `web/src/assets/juanma/hero.jpg` (hero) y `carta.jpg` (carta «Quién soy»; si solo hay una, se usa en las dos). Sin foto, el hero y la carta quedan en una columna.
+- [ ] **Foto(s) tuyas**: `web/src/assets/juanma/hero.jpg` (hero) y `carta.jpg` (carta «Quién soy»; si solo hay una, se usa en las dos). También se aceptan en `web/public/juanma-hero.jpg` y `juanma-carta.jpg` (sin optimizar: pasalas ya comprimidas, ~720 px de ancho). Sin foto, el hero y la carta quedan en una columna.
 - [ ] **¿Se puede nombrar a una empresa grande** en la bajada del hero («…para empresas grandes como X»)? Hasta que lo confirmes no se nombra ninguna.
 - [ ] **¿Nombrás General Belgrano?** Hoy la web dice solo «todo el país, 100% remoto».
 - [ ] **Qué cambió, con un número o un hecho real**, de Oral y de Staffy (campo `queCambio` de cada caso). Y la frase de cada cliente (`testimonio`).
@@ -17,7 +17,7 @@ Nada de esto se publica a medias: si falta el dato, el bloque no aparece en la w
 - [ ] **Mail con dominio propio** (`hola@juanmalmada.com`, tarea 1.7): hoy es el Gmail; se cambia en `web/src/data/sitio.ts`.
 - [ ] **Imagen para compartir** (1200×630 con el logo, el titular y tu foto): hoy se usa `og-default.png` de la marca, que todavía tiene el diseño viejo (lima, pastillas «web y apps · datos · nube»). Es lo primero que ve quien recibe tu link; conviene rehacerla apenas esté la foto.
 - [ ] **Capturas de los casos**: la de Oral muestra «General Belgrano» en la dirección del consultorio (es el sitio de ellos, pero la web no nombra la ciudad) y la de Staffy muestra «51 vacantes activas», un número que se desactualiza. ¿Las recortamos o las reemplazamos?
-- [ ] **«Un negocio que mueve miles de operaciones por día»** (la carta, hablando de las empresas grandes): es de tu texto, pero es una cifra cualitativa; confirmá que es cierta o la cambiamos por algo menos específico.
+- [ ] **«Negocios que mueven miles de operaciones por día»** (la carta): es texto tuyo del 2026-12-20; confirmá que es cierto para los sistemas en los que trabajaste.
 - [ ] **Analítica por clic en WhatsApp** (opcional, otro cambio): Cloudflare Web Analytics no pone cookies.
 - [ ] **Revisá en pantalla** el rediseño completo (tarea 5.8 de `openspec/changes/rediseno-organico`) y la línea «¿Lo tuyo es otra cosa?» de «Lo que cambia», que recomiendo sacar.
 

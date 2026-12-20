@@ -123,8 +123,8 @@ base). Sin números ni progreso. Por debajo de 768 px quedan el logo y «Escribi
   turnos, pedidos, consultas y números, ordenados y funcionando solos.» (No se nombra ninguna empresa hasta que Juanma lo confirme.)
 - **Botón (WhatsApp, mensaje base):** «Contame qué hacés a mano →»
 - **Link de texto, no botón:** «o mirá un caso real ↓» → `#casos`
-- **Línea chica:** «Trabajo para todo el país, 100% remoto. Te atiendo yo, no un call center.» (Sin ciudad.)
-- **Foto de Juanma** a la derecha (arriba y chica en el celular), con bordes suaves, sin círculo. Opcional: sin foto el hero queda en una columna.
+- **Línea chica:** «Trabajo para todo el país, 100% remoto. Te atiendo yo, no un call center. La primera charla es gratis.» (Sin ciudad.)
+- **Foto de Juanma** a la derecha (arriba y chica en el celular), con bordes suaves, sin círculo. Opcional: sin foto el hero queda en una columna. Se toma de `web/src/assets/juanma/hero.*` (optimizada) o, si no está, de `web/public/juanma-hero.jpg`.
 
 ### Lo que cambia en el día a día (`#lo-que-cambia`)
 **H2:** «Lo que cambia en el día a día». **Subtítulo:** «Del comercio de barrio a la empresa con cientos de empleados. Si hoy lo hacés a mano, se puede automatizar.»
@@ -156,7 +156,7 @@ chico y enlace de texto al sitio («oral.com.ar ↗»). Ninguno se presenta como
   - **Testimonio:** `[[FALTA: frase de la odontóloga]]` (solo si lo carga).
 - **Staffy** (jobs.wearestaffy.com) — *Los candidatos llegan ya filtrados.*
   - **Antes:** las búsquedas y los candidatos se manejaban a mano, entre mails y planillas. (Texto de Juanma, 2026-12-20; confirmar que es exacto.)
-  - **Qué armé:** un portal de empleo para profesionales IT que conecta candidatos con empresas de Latinoamérica y Estados Unidos, con un primer filtro automático de candidatos y mails automáticos.
+  - **Qué armé:** una web donde las empresas publican sus búsquedas y los candidatos se postulan. El sistema hace un primer filtro solo y manda los mails automáticamente, así el equipo solo revisa a los que valen la pena.
   - **Qué cambió** y **testimonio:** igual que en Oral.
 
 **Cierre:** «El próximo puede ser el tuyo.» + botón «Contame qué hacés a mano →».
@@ -173,7 +173,7 @@ chico y enlace de texto al sitio («oral.com.ar ↗»). Ninguno se presenta como
 **H2:** «Hola, soy Juanma». Carta en columna de lectura, con la foto de Juanma a un lado (opcional) y la firma al final
 (`alt="Firma de Juanma"`):
 
-> Soy ingeniero de datos y desarrollador. Hace más de 7 años que armo sistemas: primero para empresas grandes, donde aprendí cómo se ordena un negocio que mueve miles de operaciones por día.
+> Soy ingeniero de datos y desarrollador. Antes de trabajar por mi cuenta pasé años en empresas grandes, armando los sistemas que ordenan negocios que mueven miles de operaciones por día.
 >
 > Hoy uso esa experiencia para negocios como el tuyo. Me escriben cosas como «quiero que los turnos se den solos», «estoy todo el día contestando lo mismo» o «no sé cuánto estoy ganando». Casi siempre la respuesta es la misma: se puede, y no hace falta que sepas nada de tecnología.
 >
@@ -182,7 +182,7 @@ chico y enlace de texto al sitio («oral.com.ar ↗»). Ninguno se presenta como
 > Si hay algo en tu negocio que hoy hacés a mano, escribime y lo vemos.
 
 **H3 «Cómo trabajamos»,** tres pasos en una fila de texto, sin números gigantes ni cajas:
-1. **Charlamos.** Me contás cómo trabajás hoy. Sin costo y sin compromiso.
+1. **Charlamos.** Me contás cómo trabajás hoy. La primera charla es gratis.
 2. **Te paso una propuesta por escrito.** Qué armaría, en qué orden y cuánto sale.
 3. **Lo armo por etapas y te lo dejo andando.** Lo vas viendo funcionar antes del final y, si querés, sigo con soporte todos los meses.
 
@@ -264,3 +264,5 @@ a la vez (sin «Ver más»); las partes sin dato no se dibujan en producción.
 - `sitemap-index.xml` (con `@astrojs/sitemap`, sin la 404) y `robots.txt` con la línea `Sitemap:`.
 - JSON-LD `ProfessionalService` en la home (nombre, url, `areaServed` AR, teléfono y `sameAs` con Instagram y LinkedIn, todo desde `sitio.ts`).
 - OG image 1200×630: hoy `og-default.png` de la marca (todavía con el diseño viejo); la nueva, con el logo, el titular y la foto, queda pendiente (ver `docs/pendientes-juanma.md`).
+
+**«Sin compromiso»** va solo en «Por dónde empezar» y en el cierre; en el resto de la página no se repite (2026-12-20).
