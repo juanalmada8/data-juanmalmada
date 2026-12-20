@@ -21,14 +21,14 @@
 
 ## 3. Etapa 3 — Casos y «Por dónde empezar»
 
-- [ ] 3.1 Cambiar el esquema de casos a `antes?`, `queArme`, `queCambio?`, `testimonio?` y `video?` en lugar de `partes`. Migrar `oral.md`, con el «Antes» confirmado por Juanma, y `staffy.md`, con el «Antes» pendiente.
-- [ ] 3.2 Reescribir `Casos.astro`:
+- [x] 3.1 Cambiar el esquema de casos a `antes?`, `queArme`, `queCambio?`, `testimonio?` y `video?` en lugar de `partes`. Migrar `oral.md`, con el «Antes» confirmado por Juanma, y `staffy.md`, con el «Antes» pendiente.
+- [x] 3.2 Reescribir `Casos.astro`:
   - Título y subtítulo.
   - Bloques anchos apilados, con la captura real grande y el texto Antes → Qué armé → Qué cambió, sin «Ver más».
   - Nombre y enlace de texto al sitio.
   - Cierre «El próximo puede ser el tuyo.» con el botón.
-- [ ] 3.3 Crear `PrimerPaso.astro` (`#empezar`, sobre pino) con la etiqueta, el h2, el texto, los tres guiones y «Quiero mi charla →» con el mensaje `charla`.
-- [ ] 3.4 Capturas a 1280 y 390 px. Revisarlas.
+- [x] 3.3 Crear `PrimerPaso.astro` (`#empezar`, sobre pino) con la etiqueta, el h2, el texto, los tres guiones y «Quiero mi charla →» con el mensaje `charla`.
+- [x] 3.4 Capturas a 1280 y 390 px. Revisarlas.
 
 ## 4. Etapa 4 — Quién soy, preguntas, cierre y 404
 

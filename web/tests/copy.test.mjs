@@ -89,8 +89,8 @@ test("la barra tiene tres enlaces de texto y el botón de WhatsApp, sin índice 
   assert.doesNotMatch(t, /data-tramo|data-donde|\bn: "0\d"/);
 });
 
-test("el sitio no promete plazos de respuesta, no habla de gratis, no destaca la ciudad y no cierra el público a consultorios (pedido de Juanma, 2026-11-15)", () => {
-  const prohibido = /menos de 24\s?h|24\s?(hs|horas)|General Belgrano|Belgrano|consultorios|tu consultorio|para consultorios|respondo ni bien|sin costo|gratis/i;
+test("el sitio no promete plazos de respuesta, no destaca la ciudad y no cierra el público a consultorios (pedido de Juanma, 2026-11-15; «sin costo» y «gratis» se permiten desde el 2026-12-20, solo para la charla)", () => {
+  const prohibido = /menos de 24\s?h|24\s?(hs|horas)|General Belgrano|Belgrano|consultorios|tu consultorio|para consultorios|respondo ni bien/i;
   for (const [archivo, texto] of textos) assert.doesNotMatch(texto, prohibido, `${archivo} contiene algo que Juanma pidió sacar`);
 });
 

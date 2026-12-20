@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// Un caso real = un archivo en src/content/casos/ (+ sus capturas). Spec: openspec/changes/landing-una-pagina/specs/casos.
+// Un caso real = un archivo en src/content/casos/ (+ sus capturas). Spec: openspec/specs/casos (y el cambio rediseno-organico).
 const casos = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/casos" }),
   schema: ({ image }) =>
@@ -11,12 +11,11 @@ const casos = defineCollection({
       url: z.url(), // sitio real del caso
       // Lo que cambió para el cliente, en una frase: es el título de la tarjeta (el nombre va como etiqueta chica).
       resultado: z.string().min(1),
-      // La historia en dos o tres partes cortas y en lenguaje claro: el problema o qué es, qué se armó y qué sigue hoy.
-      // La última parte (la solución) se destaca. Sin jerga ni métricas.
-      partes: z
-        .array(z.object({ titulo: z.string().min(1), texto: z.string().min(1) }))
-        .min(2)
-        .max(3),
+      // Tres partes con rótulos fijos, en lenguaje claro y sin jerga: «Antes» y «Qué cambió» son opcionales (no se publica lo que no se confirmó),
+      // «Qué armé» es obligatoria. Sin métricas inventadas.
+      antes: z.string().min(1).optional(),
+      queArme: z.string().min(1),
+      queCambio: z.string().min(1).optional(),
       // Capturas reales. `alt` es obligatorio; `marco` decide el marco decorativo. Vacío = placeholder visible.
       capturas: z
         .array(

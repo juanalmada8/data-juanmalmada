@@ -1,0 +1,30 @@
+---
+// «Por dónde empezar»: la única sección comercial. Fondo pino. Una charla de 30 minutos, sin costo, con su propio botón de WhatsApp (mensaje «charla»).
+// Sin precios ni planes: «sin costo» se refiere solo a la charla. Textos: docs/specs/02-contenido.md. Spec: openspec/changes/rediseno-organico/specs/primer-paso.
+import BotonWhatsApp from "../BotonWhatsApp.astro";
+const incluye = ["Sin compromiso y sin vueltas", "Sin palabras técnicas", "Te llevás un plan claro, aunque no trabajemos juntos"];
+---
+<section id="empezar" class="editorial tema-pino" aria-labelledby="empezar-titulo">
+  <div class="marco">
+    <div class="columna">
+      <p class="etiqueta">Primer paso</p>
+      <h2 id="empezar-titulo">Una charla de 30 minutos, sin costo</h2>
+      <p class="lead">Me contás cómo funciona tu negocio hoy y qué te está comiendo tiempo. Te digo qué automatizaría primero, cómo lo haría y cuánto saldría aproximadamente. Si no tiene sentido hacer nada, también te lo digo.</p>
+      <ul class="incluye" role="list">
+        {incluye.map((t) => <li>{t}</li>)}
+      </ul>
+      <BotonWhatsApp texto="Quiero mi charla" mensaje="charla" class="flecha" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .columna { display: grid; gap: var(--space-6); justify-items: start; max-width: var(--ancho-columna); }
+  h2 { text-wrap: wrap; } /* «Una charla de 30 minutos,» en un renglón y «sin costo» abajo */
+  .etiqueta { font-size: var(--fs-label); font-weight: 800; letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--salvia); }
+  .lead { max-width: none; }
+  .incluye { list-style: none; padding: 0; display: grid; gap: var(--space-2); font-size: var(--fs-body); }
+  .incluye li { display: flex; gap: var(--space-3); }
+  .incluye li::before { content: "–" / ""; color: var(--salvia); }
+  .columna :global(.boton) { white-space: nowrap; }
+</style>
