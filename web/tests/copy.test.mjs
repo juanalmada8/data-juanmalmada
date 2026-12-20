@@ -50,8 +50,8 @@ test("no usa comillas inglesas en el texto (van las latinas «así»)", () => {
 
 test("se escaneó el sitio entero (hay archivos .astro, datos y casos)", () => {
   const nombres = textos.map(([n]) => n);
-  assert.ok(nombres.some((n) => n.includes("secciones/QueHago.astro")));
-  assert.ok(nombres.some((n) => n.startsWith("data/temas.ts")));
+  assert.ok(nombres.some((n) => n.includes("secciones/LoQueCambia.astro")));
+  assert.ok(nombres.some((n) => n.startsWith("data/sitio.ts")));
   assert.ok(nombres.some((n) => n.startsWith("content/casos/oral.md")));
 });
 
@@ -65,19 +65,16 @@ test("título ≤ 60 y descripción ≤ 155 caracteres, sin lista cerrada de ser
   assert.doesNotMatch(`${titulo} ${descripcion}`, /la web, los turnos|webs, apps y datos/i);
 });
 
-test("el hero muestra los hechos de sitio.ts y usa los canales de `redes`, en orden: WhatsApp, Instagram, LinkedIn, mail", () => {
+test("el hero usa los años de sitio.ts, un solo botón de WhatsApp y ni redes ni carrusel", () => {
   const hero = readFileSync(new URL("../src/components/secciones/Hero.astro", import.meta.url), "utf8");
-  for (const dato of ["sitio.experiencia", "<Redes variante=\"pastillas\""]) assert.ok(hero.includes(dato), `falta ${dato}`);
-  const sitio = readFileSync(new URL("../src/data/sitio.ts", import.meta.url), "utf8");
-  const orden = ["whatsapp", "instagram", "linkedin", "mail"].map((id) => sitio.indexOf(`id: "${id}"`));
-  assert.ok(orden.every((i) => i >= 0) && orden.every((n, i) => i === 0 || orden[i - 1] < n), "canales fuera de orden en redes");
+  assert.ok(hero.includes("sitio.experiencia"), "falta sitio.experiencia");
+  assert.equal(hero.match(/<BotonWhatsApp/g)?.length, 1, "el hero tiene que tener un solo botón de WhatsApp");
+  assert.doesNotMatch(hero, /<Redes|Carrusel/);
 });
 
-test("hero y contacto usan el componente de redes (se van en las etapas 2 y 4)", () => {
-  for (const [archivo, variante] of [["secciones/Hero.astro", "pastillas"], ["secciones/Contacto.astro", "tarjetas"]]) {
-    const t = readFileSync(new URL(`../src/components/${archivo}`, import.meta.url), "utf8");
-    assert.ok(t.includes(`<Redes variante="${variante}"`), `${archivo} no usa <Redes variante="${variante}">`);
-  }
+test("Contacto usa el componente de redes (se va en la etapa 4)", () => {
+  const t = readFileSync(new URL("../src/components/secciones/Contacto.astro", import.meta.url), "utf8");
+  assert.ok(t.includes('<Redes variante="tarjetas"'), "Contacto no usa <Redes variante=\"tarjetas\">");
 });
 
 test("el pie es una línea de texto con Instagram, LinkedIn y Mail tomados de `contacto`, sin íconos ni pastillas", () => {

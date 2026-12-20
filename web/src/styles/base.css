@@ -86,6 +86,10 @@ p { text-wrap: pretty; }
 /* Marco de ancho completo: el mismo par de márgenes en barra, secciones anchas y pie */
 .marco { width: 100%; padding-inline: var(--margen-pagina); }
 
+/* Sección editorial: alto natural, solo aire arriba y abajo (la jerarquía la dan la tipografía y las líneas finas) */
+.editorial { padding-block: var(--space-16); }
+@media (min-width: 64rem) { .editorial { padding-block: var(--space-24); } }
+
 /* Secciones a ancho completo */
 /* Si una sección es más baja que la pantalla, la llena (con el contenido al medio): al ir a ella desde el índice, la siguiente no asoma cortada abajo */
 .seccion-ancha { padding-block: var(--espacio-seccion); min-height: calc(100svh - var(--alto-barra)); display: grid; align-content: center; }

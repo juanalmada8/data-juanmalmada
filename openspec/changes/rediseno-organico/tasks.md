@@ -13,11 +13,11 @@
 
 ## 2. Etapa 2 — Hero y «Lo que cambia»
 
-- [ ] 2.1 Reescribir `Hero.astro` con el h1, la bajada, «Contame qué hacés a mano →», «o mirá un caso real ↓» y la línea chica, sin redes, tildes ni carrusel.
-- [ ] 2.2 Agregar la foto opcional (`src/assets/juanma/hero.jpg` con `<Image>`): a la derecha en escritorio, arriba y chica en el celular, y una columna si no está.
-- [ ] 2.3 Crear `LoQueCambia.astro` con el subtítulo, las siete filas «Hoy / Con un sistema» con líneas finas y rótulos accesibles, y la línea «¿Lo tuyo es otra cosa?» con el enlace de texto.
-- [ ] 2.4 Borrar `CarruselHero.astro`, `Conectado.astro`, `QueHago.astro`, `data/temas.ts` y `tests/temas.test.mjs`.
-- [ ] 2.5 Capturas a 1280 y 390 px, con y sin una foto de prueba local que no se commitea. Revisar que el hero entre en la primera pantalla.
+- [x] 2.1 Reescribir `Hero.astro` con el h1, la bajada, «Contame qué hacés a mano →», «o mirá un caso real ↓» y la línea chica, sin redes, tildes ni carrusel.
+- [x] 2.2 Agregar la foto opcional (`src/assets/juanma/hero.jpg` con `<Image>`): a la derecha en escritorio, arriba y chica en el celular, y una columna si no está.
+- [x] 2.3 Crear `LoQueCambia.astro` con el subtítulo, las siete filas «Hoy / Con un sistema» con líneas finas y rótulos accesibles, y la línea «¿Lo tuyo es otra cosa?» con el enlace de texto.
+- [x] 2.4 Borrar `CarruselHero.astro`, `Conectado.astro`, `QueHago.astro`, `data/temas.ts` y `tests/temas.test.mjs`.
+- [x] 2.5 Capturas a 1280 y 390 px, con y sin una foto de prueba local que no se commitea. Revisar que el hero entre en la primera pantalla.
 
 ## 3. Etapa 3 — Casos y «Por dónde empezar»
 

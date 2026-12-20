@@ -1,0 +1,51 @@
+---
+// «Lo que cambia en el día a día»: siete filas «Hoy» / «Con un sistema», con líneas finas, sin tarjetas, íconos ni botones por fila.
+// Es el único lugar donde se explican las soluciones (ningún servicio se repite en otra sección). Textos: docs/specs/02-contenido.md.
+// Spec: openspec/changes/rediseno-organico/specs/lo-que-cambia.
+const filas = [
+  ["Contestás WhatsApp a cualquier hora para dar turnos o tomar pedidos.", "Tus clientes reservan o piden solos y a vos te llega todo ordenado."],
+  ["Respondés las mismas preguntas todos los días.", "Un asistente las contesta por vos, aunque estés ocupado."],
+  ["Stock, clientes y pedidos viven en cuadernos, planillas y chats.", "Todo en un solo lugar, siempre al día."],
+  ["Presupuestos, certificados y papeles se arman a mano, uno por uno.", "Se generan solos, con tus datos y tu logo, en un clic."],
+  ["Sabés cuánto ganaste recién a fin de mes, haciendo cuentas.", "Lo ves en el celular cuando quieras."],
+  ["En tu empresa, alguien pierde horas por semana armando reportes y cruzando planillas.", "Los reportes se arman solos y llegan a quien los necesita."],
+  ["Tenés web, pero no te escribe nadie.", "Una web pensada para que te encuentren y te escriban."],
+];
+---
+<section id="lo-que-cambia" class="editorial tema-crema" aria-labelledby="lo-que-cambia-titulo">
+  <div class="marco">
+    <header class="cabecera-ed">
+      <h2 id="lo-que-cambia-titulo">Lo que cambia en el día a día</h2>
+      <p class="lead">Del comercio de barrio a la empresa con cientos de empleados. Si hoy lo hacés a mano, se puede automatizar.</p>
+    </header>
+
+    <!-- Encabezados de las dos columnas (solo escritorio, decorativos: cada fila ya lleva su rótulo para el lector de pantalla) -->
+    <div class="encabezados" aria-hidden="true"><span>Hoy</span><span>Con un sistema</span></div>
+    <ul class="filas" role="list">
+      {filas.map(([hoy, con]) => (
+        <li class="fila">
+          <p class="hoy"><span class="rot">Hoy</span>{hoy}</p>
+          <p class="con"><span class="rot">Con un sistema</span>{con}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cabecera-ed { display: grid; gap: var(--space-4); max-width: var(--ancho-columna); margin-bottom: var(--space-12); }
+  .cabecera-ed .lead { max-width: none; }
+  .filas { list-style: none; padding: 0; border-top: var(--borde-suave); }
+  .fila { display: grid; gap: var(--space-3); padding-block: var(--space-6); border-bottom: var(--borde-suave); }
+  .fila p { font-size: var(--fs-lead); line-height: 1.4; max-width: 34rem; }
+  .con { font-weight: 700; }
+  /* Celular: «Hoy» arriba y «Con un sistema» abajo, con su rótulo visible */
+  .rot { display: block; margin-bottom: var(--space-1); font-size: var(--fs-label); font-weight: 800; letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--musgo-hondo); }
+  .encabezados { display: none; }
+  @media (min-width: 48rem) {
+    /* Escritorio: dos columnas; los rótulos pasan a los encabezados y quedan solo para el lector de pantalla */
+    .encabezados { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); padding-bottom: var(--space-3); font-size: var(--fs-label); font-weight: 800; letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--musgo-hondo); }
+    .fila { grid-template-columns: 1fr 1fr; gap: var(--space-12); }
+    .rot { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+</style>
