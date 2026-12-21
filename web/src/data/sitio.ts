@@ -7,7 +7,7 @@ export const sitio = {
   lema: "Un solo proveedor, todo el sistema.", // lema del manual: va en el pie
   ubicacion: "Argentina · 100% remoto", // sin ciudad ni plazos (pedido de Juanma, 2026-11-15)
   url: "https://juanmalmada.com",
-  experiencia: "más de 7\u00a0años",
+  experiencia: "más de 8\u00a0años",
 };
 
 // Datos de contacto: una sola fuente (barra, hero, casos, charla, cierre, pie y datos estructurados). WhatsApp es la única acción; Instagram y LinkedIn van solo en el pie.

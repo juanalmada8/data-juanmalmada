@@ -75,7 +75,7 @@ Excepción: **«de punta a punta»** y **«todo el sistema»** son frases de la 
 - Nombre: **Juan Martín Almada Ortiz**. Corto: **Juanma**.
 - Ubicación: **Argentina · 100% remoto** (sin ciudad: Juanma no quiere destacar de dónde es).
 - Disponibilidad: no se dice nada (ni plazos ni «respondo ni bien lo veo»).
-- Experiencia: **más de 7 años** (decisión de Juanma, 2026-10-27). Ingeniero de datos y desarrollador full stack, en equipos multidisciplinarios y empresas de distintos rubros.
+- Experiencia: **más de 8 años** (decisión de Juanma, 2026-10-27). Ingeniero de datos y desarrollador full stack, en equipos multidisciplinarios y empresas de distintos rubros.
 - Formación: **Sistemas en la UNLP**.
 - Fuera del código: **hockey**, **cocina**, **rock nacional** (y alternativo), **viajes**.
 - Contacto (todo en `web/src/data/sitio.ts`): **WhatsApp** con mensaje precargado (la única acción de la página), **Instagram** (`instagram.com/almadaortiz.dev`), **LinkedIn** y **mail**. Los tres últimos van solo en el pie en texto chico, y el mail también en el cierre (decisión de Juanma, 2026-12-20; antes, 2026-11-17, iban los cuatro juntos en hero, contacto y pie).
@@ -119,7 +119,7 @@ base). Sin números ni progreso. Por debajo de 768 px quedan el logo y «Escribi
 
 ### Hero
 - **H1:** «Dejá de hacer a mano lo que puede hacerse solo.» (la itálica de acento, una sola vez en toda la página, va acá.)
-- **Bajada:** «Soy Juanma. Hace más de 7 años armo sistemas para empresas grandes. Ahora hago lo mismo para negocios como el tuyo:
+- **Bajada:** «Soy Juanma. Hace más de 8 años armo sistemas para empresas grandes. Ahora hago lo mismo para negocios como el tuyo:
   turnos, pedidos, consultas y números, ordenados y funcionando solos.» (No se nombra ninguna empresa hasta que Juanma lo confirme.)
 - **Botón (WhatsApp, mensaje base):** «Contame qué hacés a mano →»
 - **Link de texto, no botón:** «o mirá un caso real ↓» → `#casos`
