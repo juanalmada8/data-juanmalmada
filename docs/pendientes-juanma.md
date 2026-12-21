@@ -56,6 +56,6 @@ Nada de esto se publica a medias: si falta el dato, el bloque no aparece en la w
 
 ## Resuelto (2026-10-10)
 
-Stack, hosting y mail (ver `03-arquitectura.md`) · el sitio actual lo sirve Cloudflare Pages desde la raíz de `main` · «más de 7 años» (2026-10-27) · dominio principal juanmalmada.com · titular «Todo el sistema, un solo proveedor.» · no se nombran empresas · perfiles con experiencia:
+Stack, hosting y mail (ver `03-arquitectura.md`) · el sitio actual lo sirve Cloudflare Pages desde la raíz de `main` · «más de 8 años» (2026-10-27 decía 7; corregido el 2026-12-21) · dominio principal juanmalmada.com · titular «Todo el sistema, un solo proveedor.» · no se nombran empresas · perfiles con experiencia:
 clínicas y RRHH · todo a presupuesto · canales: WhatsApp, Instagram, mail · respuesta (quitado el 2026-11-15: ya no se promete un plazo) ·
 sin foto · assets de marca completos · Instagram `almadaortiz.dev`.
