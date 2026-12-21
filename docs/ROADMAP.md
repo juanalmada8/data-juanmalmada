@@ -41,7 +41,7 @@ Seguir el mapeo de `02-contenido.md`: todo lo del sitio viejo tiene que tener su
 - [x] **2.7 Hola, soy Juanma** (sobre mí; sin nombrar empresas). Sin foto: la presencia la dan la firma, el `</j>` y los stickers.
 - [x] **2.8 Contacto con links** (WhatsApp, mail, LinkedIn) + footer. El formulario llega en la Fase 3.
 - [x] **2.9 Chequeo de migración.** *Acepta:* tabla de mapeo de `02-contenido.md` cumplida punto por punto.
-- [ ] **2.10 Corte a producción.** En Cloudflare Pages (proyecto `data-juanmalmada`): directorio raíz `web`, build `npm run build`,
+- [x] **2.10 Corte a producción.** (hecho el 2026-12-21; `index.html`/`styles.css` movidos a `legacy/`) En Cloudflare Pages (proyecto `data-juanmalmada`): directorio raíz `web`, build `npm run build`,
       salida `dist`, Node 22. Probar en el preview de un PR; recién con el sitio nuevo en el dominio, mover `index.html`/`styles.css` a `legacy/`.
       **Bloqueada hasta la 4.2** (primer caso real) o hasta sacar el «en preparación» de Proyectos: no se publica con `[[FALTA]]` a la vista.
       *Acepta:* en ningún momento la web publicada queda caída; `legacy/` se borra en un PR aparte cuando Juanma lo confirme.

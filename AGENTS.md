@@ -60,7 +60,7 @@ por alguien detallista. **No tiene que parecer hecho por IA.**
 
 ## Comandos
 
-> Orientativos: cuando cambien, actualizá esta sección. Válidos desde la Fase 1. Hasta el corte a producción (tarea 2.10), el sitio publicado sigue siendo `index.html` + `styles.css` en la raíz: no los muevas antes.
+> Orientativos: cuando cambien, actualizá esta sección. Válidos desde la Fase 1. El sitio publicado sale de `web/` (Cloudflare Pages: raíz `web`, build `npm run build`, salida `dist`, Node 22); el sitio anterior quedó en `legacy/` y no se publica.
 
 ```bash
 # web/
