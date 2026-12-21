@@ -1,30 +1,25 @@
 ---
-// Cierre a ancho completo sobre pino: la invitación a contar qué necesita, y los canales.
-// Los cuatro canales juntos, como tarjetas iguales (componente Redes; WhatsApp destacado), sin formularios. Spec: specs/contacto.
-import PatronM from "../PatronM.astro";
-import Redes from "../Redes.astro";
+// Cierre: bloque pino, centrado, con la misma acción de toda la página (WhatsApp) y el mail como enlace de texto.
+// Instagram y LinkedIn van solo en el pie. Spec: openspec/changes/rediseno-organico/specs/contacto («Cierre «¿Qué hacés hoy a mano?»»).
+import BotonWhatsApp from "../BotonWhatsApp.astro";
+import { contacto } from "../../data/sitio";
 ---
-<section id="contacto" class="seccion-ancha tema-pino" aria-labelledby="contacto-titulo">
+<section id="contacto" class="editorial tema-pino" data-sin-flotante aria-labelledby="contacto-titulo">
   <div class="marco">
-    <div class="texto" data-aparece>
-      <h2 id="contacto-titulo">Contame qué <em>necesitás</em>.</h2>
-      <p class="lead">Escribime y lo charlamos. Con un mensaje alcanza.</p>
-
-      <Redes variante="tarjetas" />
+    <div class="cierre">
+      <h2 id="contacto-titulo">¿Qué hacés hoy a mano?</h2>
+      <p class="lead">Contámelo en un mensaje y te digo cómo lo resolvería. Sin compromiso.</p>
+      <BotonWhatsApp texto="Escribime por WhatsApp" class="flecha" />
+      <p class="mail">¿Preferís mail? <a href={`mailto:${contacto.mail}`}>{contacto.mail}</a></p>
     </div>
   </div>
-  <PatronM tono="pino" lima={[[0, 5]]} class="banda" />
 </section>
 
 <style>
-  .texto { display: grid; gap: var(--space-6); justify-items: start; }
-  .lead { max-width: 40ch; }
-  h2 em { color: var(--salvia); } /* la lima se reserva para el botón de WhatsApp y una m del patrón */
-  .seccion-ancha :global(.banda) { margin-top: var(--space-12); background: transparent; }
-
-  /* En escritorio, «Contacto» + pie = una pantalla: el pie queda entero al ir a Contacto desde el índice (en ventanas bajas, sin el patrón) */
-  @media (min-width: 64rem) { #contacto { min-height: calc(100svh - var(--alto-barra) - var(--alto-pie)); align-content: center; padding-block: var(--space-6); } }
-  @media (min-width: 64rem) and (max-height: 800px) { .seccion-ancha :global(.banda) { display: none; } }
-  @media (min-width: 64rem) and (max-height: 800px) { .texto { gap: var(--space-4); } }
-  @media (min-width: 64rem) and (max-height: 700px) { .lead { font-size: var(--fs-body); } }
+  .editorial { padding-block: var(--aire-seccion-ancho); }
+  .cierre { display: grid; gap: var(--space-6); justify-items: center; text-align: center; margin-inline: auto; max-width: var(--ancho-lectura); }
+  .lead { max-width: none; }
+  .cierre :global(.boton) { white-space: nowrap; }
+  .mail { font-size: var(--fs-small); color: var(--salvia); }
+  .mail a { display: inline-flex; align-items: center; min-height: var(--tap-min); font-weight: 700; color: var(--crema); text-underline-offset: var(--space-1); }
 </style>

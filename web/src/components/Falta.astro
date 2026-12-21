@@ -1,9 +1,10 @@
 ---
-// Marcador visible para datos o assets que faltan. Ver docs/pendientes-juanma.md.
+// Marcador de «falta esto»: se dibuja SOLO en el servidor de desarrollo. En el build de producción no sale nada: el bloque que depende
+// del dato faltante lo decide cada componente (no se dibuja). Ver docs/pendientes-juanma.md y el test que busca «[[FALTA» en dist/.
 interface Props { que: string }
 const { que } = Astro.props;
 ---
-<code class="falta" translate="no">[[FALTA: {que}]]</code>
+{import.meta.env.DEV && <code class="falta" translate="no">[[FALTA: {que}]]</code>}
 
 <style>
   /* Marcador temporal de «falta esto»: bien visible (recuadro punteado), pero sin gastar lima */

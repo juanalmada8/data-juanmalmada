@@ -1,81 +1,66 @@
 ---
-// Hero pino pegado a la barra (como thoughtbot): un titular con lo que gana el cliente («más simple y bajo control»), una bajada en un solo párrafo,
-// CTA lima, tres beneficios, los cuatro canales (componente Redes) y una línea de confianza; a la derecha, el carrusel «Lo que puedo armar»
-// (CarruselHero.astro: seis soluciones ilustradas que rotan solas y se pueden pausar). Las capturas reales están en «Cosas que armé».
-// El lema del manual va en el pie.
-// Spec: openspec/changes/landing-una-pagina/specs/{landing,selector-hero}.
-import Redes from "../Redes.astro";
-import CarruselHero from "./CarruselHero.astro";
+// Hero pino pegado a la barra: titular, bajada en primera persona, UN botón (WhatsApp), un enlace de texto a los casos y una línea chica.
+// A la derecha, la foto real de Juanma si está cargada (src/assets/juanma/hero.*); sin foto, una sola columna y sin hueco.
+// Sin redes, tildes ni carrusel. La itálica de acento va una sola vez en toda la página: acá.
+// Spec: openspec/changes/rediseno-organico/specs/{landing,selector-hero}.
+import { Image } from "astro:assets";
+import BotonWhatsApp from "../BotonWhatsApp.astro";
 import { sitio } from "../../data/sitio";
+import { fotoPublica } from "../../lib/fotos";
 
-const experiencia = sitio.experiencia.charAt(0).toUpperCase() + sitio.experiencia.slice(1); // «Más de 7 años» (con espacio de no separación)
-const beneficios = ["Ahorrás tiempo", "Trabajás más cómodo", "Sabés qué pasa en tu negocio"];
+// La foto es opcional: se busca el archivo en el build (así «no hay foto» no rompe nada ni deja marcador en producción).
+const fotos = import.meta.glob<{ default: ImageMetadata }>("../../assets/juanma/hero.{jpg,jpeg,png,webp,avif}", { eager: true });
+const foto = Object.values(fotos)[0]?.default;
+const fotoSuelta = foto ? undefined : fotoPublica("hero"); // public/juanma-hero.jpg
+const hayFoto = !!foto || !!fotoSuelta;
 ---
-<section id="hero" class="hero tema-pino" aria-labelledby="hero-titulo">
+<section id="hero" class:list={["hero", "tema-pino", { "con-foto": hayFoto }]} aria-labelledby="hero-titulo">
   <div class="marco interior">
-    <h1 id="hero-titulo"><span class="r">Tu negocio, más simple</span> <span class="r">y <em>bajo control</em>.</span></h1>
+    {foto && (
+      <div class="foto">
+        <Image src={foto} alt="Retrato de Juanma Almada" widths={[240, 480, 720]} sizes="(min-width: 64rem) 22rem, 9rem" loading="eager" fetchpriority="high" />
+      </div>
+    )}
+    {fotoSuelta && (
+      <div class="foto">
+        <img src={fotoSuelta} alt="Retrato de Juanma Almada" width="720" height="900" loading="eager" fetchpriority="high" decoding="async" />
+      </div>
+    )}
 
-    <div class="pie-hero">
+    <div class="texto">
+      <h1 id="hero-titulo">Dejá de hacer <em>a mano</em> lo que puede hacerse solo.</h1>
+      <p class="lead">Soy Juanma. Hace {sitio.experiencia} armo sistemas para empresas grandes. Ahora hago lo mismo para negocios como el tuyo: turnos, pedidos, consultas y números, ordenados y funcionando solos.</p>
       <div class="accion">
-        <p class="lead">Armo soluciones a medida: sistemas de gestión, bots con inteligencia artificial, webs y tableros con tus datos. Para que ahorres tiempo, trabajes más cómodo y sepas en todo momento qué pasa en tu negocio.</p>
-        <div class="botones">
-          <a class="boton lima flecha" href="#contacto">Charlemos</a>
-          <a class="boton sec" href="#casos">Ver lo que armé</a>
-        </div>
-        <ul class="beneficios" role="list">
-          {beneficios.map((b) => <li><span class="tilde" aria-hidden="true">✓</span>{b}</li>)}
-        </ul>
-        <div class="directo">
-          <p class="rotulo-directo" id="directo-rotulo">O escribime directo</p>
-          <Redes variante="pastillas" rotulo="directo-rotulo" />
-        </div>
-        <p class="confianza">{experiencia} armando sistemas · Trabajo en forma remota en todo el país</p>
+        <BotonWhatsApp texto="Contame qué hacés a mano" class="flecha" />
+        <a class="ver-caso" href="#casos">o mirá un caso real <span aria-hidden="true">↓</span></a>
       </div>
-
-      <div class="prueba">
-        <CarruselHero />
-      </div>
+      <p class="confianza">Trabajo para todo el país, 100% remoto. Te atiendo yo, no un call center. La primera charla es gratis.</p>
     </div>
   </div>
 </section>
 
 <style>
-  /* El hero llena la primera pantalla (alto de la ventana menos la barra): así la franja de abajo no asoma cortada */
-  .hero { padding: var(--space-6) 0 var(--space-12); min-height: calc(100svh - var(--alto-barra)); display: grid; align-content: center; }
-  .interior { display: grid; gap: var(--space-8); }
-  h1 em { color: var(--salvia); } /* la lima queda para los botones y la pastilla: el itálico del titular va en salvia */
-  h1 .r { display: block; } /* dos renglones fijos: «Tu negocio, más simple» / «y bajo control.» */
-  .pie-hero { display: grid; gap: var(--space-8); }
-  .accion { display: grid; gap: var(--space-4); justify-items: start; align-content: start; max-width: var(--ancho-accion); }
-  .botones { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .accion .boton { white-space: nowrap; }
-  .lead { max-width: none; }
+  .hero { padding-block: var(--space-8) var(--space-12); }
+  .interior { display: grid; gap: var(--space-6); align-items: center; }
+  .texto { display: grid; gap: var(--space-6); justify-items: start; align-content: center; }
+  h1 { max-width: 22ch; }
+  h1 em { color: var(--salvia); white-space: nowrap; } /* «a mano» no se parte en dos renglones */ /* la lima queda para el botón de WhatsApp */
+  .lead { max-width: var(--ancho-columna); }
+  .accion { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
+  .accion :global(.boton) { white-space: nowrap; }
+  .ver-caso { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); font-weight: 700; text-underline-offset: var(--space-1); text-decoration-thickness: 2px; }
+  .ver-caso:hover { color: var(--salvia); }
+  .confianza { font-size: var(--fs-small); color: var(--salvia); }
 
-  /* Beneficios: tres en fila con tilde lima */
-  .beneficios { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; column-gap: var(--space-6); row-gap: var(--space-1); font-size: var(--fs-small); font-weight: 700; }
-  .beneficios li { display: inline-flex; align-items: baseline; gap: var(--space-2); }
-  .beneficios .tilde { color: var(--lima); font-weight: 800; }
+  /* Foto: bordes suaves, nada de círculo. En el celular va arriba y chica. */
+  .foto { width: 9rem; }
+  .foto :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); }
 
-  .directo { display: grid; gap: var(--space-1); }
-  .rotulo-directo { font-size: var(--fs-label); color: var(--salvia); }
-  .confianza { font-size: var(--fs-small); color: var(--salvia); max-width: 36ch; }
-
-  /* Carrusel: ocupa la columna derecha (a ancho completo en celular, con tope en tablet) */
-  .prueba { max-width: 38rem; width: 100%; }
-
-  /* Ventanas bajas: menos aire para que el hero entre en la pantalla */
-  @media (min-width: 48rem) and (max-height: 800px) { .hero { padding-bottom: var(--space-6); } }
-  @media (min-width: 48rem) and (max-height: 760px) {
-    .hero { padding-top: var(--space-3); }
-    .interior, .pie-hero { gap: var(--space-3); }
-    .accion { gap: var(--space-2); }
-  }
-  /* Desde 1024 px la acción y el carrusel van lado a lado; antes, el carrusel baja para que el CTA no se parta */
   @media (min-width: 64rem) {
-    .accion { max-width: 44rem; }
-    .confianza { max-width: none; }
-    .pie-hero { grid-template-columns: minmax(0, 1fr) minmax(0, var(--ancho-marcos)); align-items: start; gap: var(--space-12); } /* el texto va pegado al titular */
-    .pie-hero > .prueba { align-self: end; } /* el carrusel se apoya abajo: el hero no crece */
-    .prueba { justify-self: end; }
+    .hero { padding-block: var(--space-12) var(--space-16); }
+    /* Sin foto, el texto no se estira: queda en ~760 px y el hero es más bajo, así no se abre un vacío a la derecha */
+    .hero:not(.con-foto) .texto { max-width: 47.5rem; }
+    .con-foto .interior { grid-template-columns: minmax(0, 1fr) 22rem; gap: var(--space-16); }
+    .con-foto .foto { order: 2; width: 100%; }
   }
 </style>

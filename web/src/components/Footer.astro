@@ -1,25 +1,36 @@
 ---
-// Pie: el lema del manual, los cuatro canales (componente Redes) y el año. Mide --alto-pie en escritorio: «Contacto» + pie llenan la pantalla y el pie se ve entero.
-import Redes from "./Redes.astro";
-import { sitio } from "../data/sitio";
+// Pie en una línea (se parte en el celular): logo chico, el lema del manual, Instagram · LinkedIn · Mail en texto y «Argentina · 100% remoto · © año».
+// Los canales salen de `contacto` (sitio.ts). Spec: rediseno-organico/contacto («Los cuatro canales en el pie»).
+import Logo from "./Logo.astro";
+import { sitio, contacto } from "../data/sitio";
 const anio = new Date().getFullYear();
+const enlaces = [
+  { nombre: "Instagram", url: contacto.instagram, externa: true },
+  { nombre: "LinkedIn", url: contacto.linkedin, externa: true },
+  { nombre: "Mail", url: `mailto:${contacto.mail}`, externa: false },
+];
 ---
-<footer class="pie tema-pino">
+<footer class="pie tema-pino" data-sin-flotante>
   <div class="marco fila">
+    <Logo variante="crema" ancho="100px" decorativo />
     <p class="lema">{sitio.lema}</p>
-    <Redes variante="pastillas" />
+    <nav class="redes" aria-label="Otros canales">
+      {enlaces.map((e) => (
+        <a href={e.url} {...(e.externa ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+          {e.nombre}{e.externa && <span class="sr-only"> (se abre en otra pestaña)</span>}
+        </a>
+      ))}
+    </nav>
     <p class="datos">{sitio.ubicacion} · © {anio}</p>
   </div>
 </footer>
 
 <style>
   .pie { padding-block: var(--space-8); }
-  .fila { display: grid; gap: var(--space-4); justify-items: start; }
-  .lema { font-family: var(--font-serif); font-size: var(--fs-h3); line-height: 1.15; }
+  .fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); }
+  .lema { font-family: var(--font-serif); font-size: var(--fs-lead); line-height: 1.15; }
+  .redes { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+  .redes a { display: inline-flex; align-items: center; min-height: var(--tap-min); font-size: var(--fs-small); font-weight: 700; }
   .datos { font-size: var(--fs-label); color: var(--salvia); }
-  @media (min-width: 48rem) {
-    .pie { min-height: var(--alto-pie); display: grid; align-content: center; }
-    .fila { grid-template-columns: 1fr auto; align-items: center; row-gap: var(--space-1); }
-    .datos { grid-column: 1 / -1; }
-  }
+  @media (min-width: 64rem) { .datos { margin-left: auto; } }
 </style>

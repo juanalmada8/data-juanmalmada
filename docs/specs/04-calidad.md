@@ -21,15 +21,21 @@ del contenido real o de una necesidad del usuario. Si la respuesta es «porque l
 - [ ] Sin blobs con blur, gradientes de malla, glow, glassmorphism, neón ni «noise» decorativo.
 - [ ] Sin sombras difusas grandes. Sin `rounded-2xl + shadow-lg` en todo.
 - [ ] Sin íconos en cada tarjeta por reflejo. Ningún ícono de cohete, rayo, cerebro o chispitas ✨.
-- [ ] Sin mockups falsos (ventanas de navegador con UI inventada, gráficos de mentira). Solo capturas reales, salvo las ilustraciones de interfaz de `01-marca` (bento «Todo conectado» y carrusel del hero: decorativas, `aria-hidden`, sin cifras ni nombres).
+- [ ] Sin mockups falsos (ventanas de navegador con UI inventada, gráficos de mentira). Solo capturas reales. Desde el rediseño del 2026-12-20 no hay ilustraciones de interfaz.
       (El editor de la home no es un mockup: es la interfaz real del sitio y todo funciona.)
-- [ ] Sin fotos de stock ni imágenes generadas por IA. El sitio no lleva foto de Juanma.
+- [ ] Sin fotos de stock ni imágenes generadas por IA. Las fotos de Juanma son reales y opcionales (sin foto el layout queda en una columna, sin hueco).
 - [ ] Sin emojis en la interfaz.
 
 ### Movimiento
-- [ ] Animaciones con propósito: el cursor que titila, una aparición sobria al entrar en pantalla, hover con respuesta clara.
+- [ ] Sin animaciones de entrada ni elementos que se muevan solos (carruseles, cursores, textos que cambian). Solo un hover sutil.
 - [ ] Nada de contadores animados, parallax en todo, texto que se escribe solo en cada título, ni cursores custom.
-- [ ] `prefers-reduced-motion: reduce` apaga todo lo no esencial (el cursor queda fijo).
+- [ ] `prefers-reduced-motion: reduce` apaga las transiciones; el contenido es visible desde el principio (también sin JavaScript y en una captura de página completa).
+
+### Una sola acción
+- [ ] Un solo tipo de botón principal: WhatsApp, con el mismo estilo (lima). Como mucho cinco en la home (barra, hero, casos, «Por dónde empezar» y cierre) más el flotante del celular.
+- [ ] La lima solo en ese botón. Instagram y LinkedIn solo en el pie, en texto.
+- [ ] Ningún servicio se explica dos veces, y ninguno domina la página.
+- [ ] La web publicada no trae `[[FALTA` ni `TODO` (lo revisa `npm test` sobre `dist/`).
 
 ### Texto
 - [ ] Nada de la lista de prohibidos de `02-contenido.md`.

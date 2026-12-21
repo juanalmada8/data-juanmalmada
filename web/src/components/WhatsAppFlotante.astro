@@ -1,7 +1,7 @@
 ---
-// Botón flotante de WhatsApp, solo en celular y tablet (< 64rem; en escritorio la barra ya tiene «Charlemos»). Aparece al pasar el hero
-// y se va cuando Contacto o el pie están a la vista (ahí ya hay un botón de WhatsApp). Sin JavaScript queda siempre visible.
-// Spec: openspec/changes/landing-una-pagina/specs/contacto («Botón flotante de WhatsApp»).
+// Botón flotante de WhatsApp, solo en celular y tablet (< 64rem; en escritorio la barra ya tiene «Escribime»). Aparece al pasar el hero
+// y se va donde ya hay un botón de WhatsApp (los bloques con data-sin-flotante: «Por dónde empezar», el cierre de casos, el cierre y el pie). Sin JavaScript queda siempre visible.
+// Spec: openspec/changes/rediseno-organico/specs/contacto («Botón flotante de WhatsApp»).
 import { contacto } from "../data/sitio";
 ---
 <a class="wa-flotante" href={contacto.whatsapp} target="_blank" rel="noopener noreferrer" data-wa-flotante>
@@ -11,7 +11,8 @@ import { contacto } from "../data/sitio";
 <script>
   const boton = document.querySelector<HTMLElement>("[data-wa-flotante]");
   const hero = document.getElementById("hero");
-  const cierre = [document.getElementById("contacto"), document.querySelector<HTMLElement>("footer")].filter((e): e is HTMLElement => !!e);
+  // Se esconde donde ya hay otro botón de WhatsApp a la vista: «Por dónde empezar», el cierre de casos, el cierre de la página y el pie
+  const cierre = [...document.querySelectorAll<HTMLElement>("[data-sin-flotante]")];
   if (boton && hero && cierre.length && "IntersectionObserver" in window) {
     const vistos = new Set<Element>();
     const actualizar = () => boton.classList.toggle("visible", !vistos.size);
@@ -20,7 +21,7 @@ import { contacto } from "../data/sitio";
       actualizar();
     });
     [hero, ...cierre].forEach((el) => io.observe(el));
-  } else boton?.classList.add("visible"); // sin hero (404) o sin observador: queda a la vista
+  } else boton?.classList.add("visible"); // sin observador: queda a la vista
 </script>
 
 <style>

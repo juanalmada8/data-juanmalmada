@@ -34,9 +34,7 @@ button, input { font: inherit; color: inherit; }
 /* ---------- Temas de sección (ritmo del manual: claro · oscuro · color) ---------- */
 
 .tema-crema  { --fondo: var(--crema);  --texto: var(--pino);  --texto-2: var(--pino);   --acento: var(--musgo); --linea: var(--pino); }
-.tema-blanco { --fondo: var(--blanco); --texto: var(--pino);  --texto-2: var(--musgo);  --acento: var(--musgo); --linea: var(--salvia); }
-.tema-pino   { --fondo: var(--pino);   --texto: var(--crema); --texto-2: var(--salvia); --acento: var(--lima);  --linea: var(--musgo); }
-.tema-salvia { --fondo: var(--salvia); --texto: var(--pino);  --texto-2: var(--pino);   --acento: var(--pino);  --linea: var(--pino); }
+.tema-pino   { --fondo: var(--pino);   --texto: var(--crema); --texto-2: var(--salvia); --acento: var(--salvia); --linea: var(--musgo); }
 [class*="tema-"] { background: var(--fondo); color: var(--texto); }
 
 /* ---------- Tipografía ---------- */
@@ -60,37 +58,18 @@ p { text-wrap: pretty; }
   font-weight: 500; /* Manrope Medium: destacados */ font-size: var(--fs-lead); line-height: 1.45; max-width: 34ch; }
 .texto-2 { color: var(--texto-2); }
 
-/* Rótulo del manual: «01 — QUÉ HAGO» */
-.rotulo {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: var(--tracking-mono);
-  text-transform: uppercase;
-  color: var(--texto-2);
-}
-.tema-pino .rotulo { color: var(--lima); }
-
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 /* ---------- Layout ---------- */
 
-.contenedor {
-  width: 100%;
-  max-width: calc(var(--max-w) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-.seccion { padding-block: var(--espacio-seccion); }
 
 /* Marco de ancho completo: el mismo par de márgenes en barra, secciones anchas y pie */
 .marco { width: 100%; padding-inline: var(--margen-pagina); }
 
-/* Secciones a ancho completo */
-/* Si una sección es más baja que la pantalla, la llena (con el contenido al medio): al ir a ella desde el índice, la siguiente no asoma cortada abajo */
-.seccion-ancha { padding-block: var(--espacio-seccion); min-height: calc(100svh - var(--alto-barra)); display: grid; align-content: center; }
-#contacto.seccion-ancha { min-height: 0; align-content: start; } /* la última: su alto lo fija Contacto.astro junto con el pie */
-.cabecera { display: grid; gap: var(--space-4); margin-bottom: clamp(var(--space-8), 5vw, var(--space-16)); }
+/* Sección editorial: alto natural, solo aire arriba y abajo (la jerarquía la dan la tipografía y las líneas finas) */
+.editorial { padding-block: var(--aire-seccion); }
+@media (min-width: 64rem) { .editorial { padding-block: var(--aire-seccion-ancho); } }
+
 
 /* ---------- Botones ---------- */
 
@@ -115,10 +94,8 @@ p { text-wrap: pretty; }
 .boton.lima { background: var(--lima); border-color: var(--lima); color: var(--pino); }
 .boton.lima:hover { background: transparent; color: var(--lima); }
 /* Lima sobre crema: borde pino de 2px, texto pino (la lima sola no se distingue del fondo) */
-.tema-crema .boton.lima, .tema-blanco .boton.lima { border-color: var(--pino); }
-.tema-crema .boton.lima:hover, .tema-blanco .boton.lima:hover { background: var(--pino); color: var(--lima); }
-.boton.sec { background: transparent; color: var(--texto); border-color: var(--texto); }
-.boton.sec:hover { background: var(--texto); color: var(--fondo); }
+.tema-crema .boton.lima { border-color: var(--pino); }
+.tema-crema .boton.lima:hover { background: var(--pino); color: var(--lima); }
 
 /* Flecha que se corre al pasar el mouse; sin movimiento reducido */
 .boton.flecha::after { content: "→" / ""; display: inline-block; margin-left: var(--space-2); }
@@ -134,13 +111,12 @@ p { text-wrap: pretty; }
   text-underline-offset: var(--space-1);
 }
 .link:hover { color: var(--musgo); }
-.tema-pino .link:hover { color: var(--lima); }
+.tema-pino .link:hover { color: var(--salvia); }
 
 /* ---------- Accesibilidad ---------- */
 
 :focus-visible { outline: 3px solid var(--musgo); outline-offset: 3px; } /* sin border-radius: el outline sigue la forma del elemento (botones pill incluidos) */
-.tema-pino :focus-visible { outline-color: var(--lima); }
-.tema-salvia :focus-visible, .f-salvia :focus-visible { outline-color: var(--pino); } /* musgo sobre salvia no llega a 3:1 */
+.tema-pino :focus-visible { outline-color: var(--crema); } /* la lima es solo del botón de WhatsApp */
 
 .saltar {
   position: absolute;
@@ -148,8 +124,9 @@ p { text-wrap: pretty; }
   top: var(--space-2);
   z-index: 100;
   padding: var(--space-2) var(--space-4);
-  background: var(--lima);
+  background: var(--crema);
   color: var(--pino);
+  border: 2px solid var(--pino);
   font-weight: 700;
   border-radius: var(--radius-pill);
   transform: translateY(-200%);
@@ -166,12 +143,8 @@ p { text-wrap: pretty; }
   border: 0;
 }
 
-/* ---------- Movimiento: aparición sobria ---------- */
+/* ---------- Movimiento: nada aparece ni se oculta; el contenido se ve siempre ---------- */
 
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-aparece] { opacity: 0; transform: translateY(var(--space-3)); transition: opacity .5s ease, transform .5s ease; }
-  .js [data-aparece].visible { opacity: 1; transform: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

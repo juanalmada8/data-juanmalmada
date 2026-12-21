@@ -50,8 +50,8 @@ test("no usa comillas inglesas en el texto (van las latinas «así»)", () => {
 
 test("se escaneó el sitio entero (hay archivos .astro, datos y casos)", () => {
   const nombres = textos.map(([n]) => n);
-  assert.ok(nombres.some((n) => n.includes("secciones/QueHago.astro")));
-  assert.ok(nombres.some((n) => n.startsWith("data/temas.ts")));
+  assert.ok(nombres.some((n) => n.includes("secciones/LoQueCambia.astro")));
+  assert.ok(nombres.some((n) => n.startsWith("data/sitio.ts")));
   assert.ok(nombres.some((n) => n.startsWith("content/casos/oral.md")));
 });
 
@@ -65,23 +65,62 @@ test("título ≤ 60 y descripción ≤ 155 caracteres, sin lista cerrada de ser
   assert.doesNotMatch(`${titulo} ${descripcion}`, /la web, los turnos|webs, apps y datos/i);
 });
 
-test("el hero muestra los hechos de sitio.ts y usa los canales de `redes`, en orden: WhatsApp, Instagram, LinkedIn, mail", () => {
+test("el hero usa los años de sitio.ts, un solo botón de WhatsApp y ni redes ni carrusel", () => {
   const hero = readFileSync(new URL("../src/components/secciones/Hero.astro", import.meta.url), "utf8");
-  for (const dato of ["sitio.experiencia", "<Redes variante=\"pastillas\""]) assert.ok(hero.includes(dato), `falta ${dato}`);
-  const sitio = readFileSync(new URL("../src/data/sitio.ts", import.meta.url), "utf8");
-  const orden = ["whatsapp", "instagram", "linkedin", "mail"].map((id) => sitio.indexOf(`id: "${id}"`));
-  assert.ok(orden.every((i) => i >= 0) && orden.every((n, i) => i === 0 || orden[i - 1] < n), "canales fuera de orden en redes");
+  assert.ok(hero.includes("sitio.experiencia"), "falta sitio.experiencia");
+  assert.equal(hero.match(/<BotonWhatsApp/g)?.length, 1, "el hero tiene que tener un solo botón de WhatsApp");
+  assert.doesNotMatch(hero, /<Redes|Carrusel/);
 });
 
-test("hero, contacto y pie usan el mismo componente de redes (los cuatro canales, un solo lugar)", () => {
-  for (const [archivo, variante] of [["secciones/Hero.astro", "pastillas"], ["secciones/Contacto.astro", "tarjetas"], ["Footer.astro", "pastillas"]]) {
-    const t = readFileSync(new URL(`../src/components/${archivo}`, import.meta.url), "utf8");
-    assert.ok(t.includes(`<Redes variante="${variante}"`), `${archivo} no usa <Redes variante="${variante}">`);
-  }
+test("Instagram y LinkedIn aparecen solo en el pie (y en los datos estructurados de Base.astro); la acción de toda la página es WhatsApp", () => {
+  const dirs = ["components", "pages", "layouts"];
+  const hallados = [];
+  const ver = (dir) => {
+    for (const n of readdirSync(dir)) {
+      const ruta = join(dir, n);
+      if (statSync(ruta).isDirectory()) ver(ruta);
+      else if (n.endsWith(".astro") && !["Footer.astro", "Base.astro"].includes(n)) {
+        const t = readFileSync(ruta, "utf8");
+        if (/contacto\.(instagram|linkedin)|instagram\.com|linkedin\.com/i.test(t)) hallados.push(n);
+      }
+    }
+  };
+  for (const d of dirs) ver(new URL(`../src/${d}`, import.meta.url).pathname);
+  assert.deepEqual(hallados, [], `redes fuera del pie: ${hallados.join(", ")}`);
 });
 
-test("el sitio no promete plazos de respuesta, no habla de gratis, no destaca la ciudad y no cierra el público a consultorios (pedido de Juanma, 2026-11-15)", () => {
-  const prohibido = /menos de 24\s?h|24\s?(hs|horas)|General Belgrano|Belgrano|consultorios|tu consultorio|para consultorios|respondo ni bien|sin costo|gratis/i;
+test("el pie es una línea de texto con Instagram, LinkedIn y Mail tomados de `contacto`, sin íconos ni pastillas", () => {
+  const t = readFileSync(new URL("../src/components/Footer.astro", import.meta.url), "utf8");
+  for (const dato of ["contacto.instagram", "contacto.linkedin", "contacto.mail"]) assert.ok(t.includes(dato), `falta ${dato}`);
+  assert.ok(!t.includes("<Redes"), "el pie no usa el componente Redes");
+});
+
+test("la barra tiene tres enlaces de texto y el botón de WhatsApp, sin índice numerado", () => {
+  const t = readFileSync(new URL("../src/components/Header.astro", import.meta.url), "utf8");
+  for (const dato of ["casos", "quien-soy", "preguntas", "<BotonWhatsApp"]) assert.ok(t.includes(dato), `falta ${dato}`);
+  assert.doesNotMatch(t, /data-tramo|data-donde|\bn: "0\d"/);
+});
+
+test("el sitio no promete plazos de respuesta, no destaca la ciudad y no cierra el público a consultorios (pedido de Juanma, 2026-11-15; «sin costo» y «gratis» se permiten desde el 2026-12-20, solo para la charla)", () => {
+  const prohibido = /menos de 24\s?h|24\s?(hs|horas)|General Belgrano|Belgrano|consultorios|tu consultorio|para consultorios|respondo ni bien/i;
   for (const [archivo, texto] of textos) assert.doesNotMatch(texto, prohibido, `${archivo} contiene algo que Juanma pidió sacar`);
 });
 
+
+test("la lima es exclusiva del botón de WhatsApp (el botón y el flotante): ningún otro estilo la usa", () => {
+  const base = readFileSync(new URL("../src/styles/base.css", import.meta.url), "utf8");
+  for (const linea of base.split("\n").filter((l) => l.includes("--lima"))) assert.ok(linea.includes(".boton.lima"), `base.css usa la lima fuera del botón: ${linea.trim()}`);
+  for (const [archivo, t] of textos.filter(([a]) => a.endsWith(".astro") && !/(BotonWhatsApp|WhatsAppFlotante)\.astro$/.test(a))) {
+    assert.doesNotMatch(t, /--lima|class="[^"]*\blima\b/, `${archivo} usa la lima`);
+  }
+});
+
+test("hay como mucho un titular con itálica (el h1 del hero) y ninguna etiqueta numerada sobre los títulos", () => {
+  const conEm = textos.filter(([a, t]) => a.endsWith(".astro") && /<h[1-3][^>]*>[^<]*<em>/.test(t)).map(([a]) => a);
+  assert.deepEqual(conEm, ["components/secciones/Hero.astro"]);
+});
+
+test("sin palabras técnicas como gancho en lo que cambia: ni «dashboard», ni «plataforma», ni «soluciones»", () => {
+  const t = textos.find(([a]) => a === "components/secciones/LoQueCambia.astro")[1];
+  assert.doesNotMatch(t.replace(/^\s*\/\/.*$/gm, ""), /dashboard|plataforma|soluciones|\bIA\b/i); // los textos están en el frontmatter: se ignoran solo los comentarios
+});

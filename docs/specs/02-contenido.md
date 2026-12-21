@@ -78,10 +78,9 @@ Excepción: **«de punta a punta»** y **«todo el sistema»** son frases de la 
 - Experiencia: **más de 7 años** (decisión de Juanma, 2026-10-27). Ingeniero de datos y desarrollador full stack, en equipos multidisciplinarios y empresas de distintos rubros.
 - Formación: **Sistemas en la UNLP**.
 - Fuera del código: **hockey**, **cocina**, **rock nacional** (y alternativo), **viajes**.
-- Contacto, siempre los cuatro y en este orden (lo define `redes` en `web/src/data/sitio.ts`, y lo usan hero, Contacto y pie): **WhatsApp** con mensaje precargado (principal), **Instagram**
-  (`instagram.com/almadaortiz.dev`), **LinkedIn**, **mail** (decisión de Juanma, 2026-11-17: «siempre lo mismo, todo junto»).
+- Contacto (todo en `web/src/data/sitio.ts`): **WhatsApp** con mensaje precargado (la única acción de la página), **Instagram** (`instagram.com/almadaortiz.dev`), **LinkedIn** y **mail**. Los tres últimos van solo en el pie en texto chico, y el mail también en el cierre (decisión de Juanma, 2026-12-20; antes, 2026-11-17, iban los cuatro juntos en hero, contacto y pie).
 - Dominio principal: **juanmalmada.com**.
-- Respuesta en **menos de 24&nbsp;h hábiles**.
+- Respuesta: no se promete ningún plazo.
 - Precios: **todo a presupuesto.** No se muestran precios ni paquetes.
 - **No se nombran las empresas** donde trabajó (Mercado Libre, Cencosud, Ualá, Naranja X): fue como consultor y empleado.
   Ni nombres ni logos.
@@ -89,97 +88,181 @@ Excepción: **«de punta a punta»** y **«todo el sistema»** son frases de la 
 ## Mapa del sitio
 
 ```
-/        Una sola página, con anclas: #que-hago, #casos, #como-trabajo, #contacto
+/        Una sola página, con anclas: #lo-que-cambia, #casos, #empezar, #quien-soy, #preguntas, #contacto
 /404
 ```
 
 No hay páginas internas, modales ni formularios (cambio `landing-una-pagina`).
 
-## Home: una sola página, a ancho completo con tarjetas
+## Home: una sola página, editorial y con una sola acción
 
-> **Historial 2026-10-10 → 2026-11-14.** Landing de 8 secciones → editor de código → página editorial → una página de 5
-> secciones con selector → panel fijo a un costado → tarjetas grandes de color (referencias de Juanma, Etch y thoughtbot) →
-> **mensaje desde lo que le pasa a quien entra** (`docs/propuesta-mensaje.md`, aprobada el 2026-11-14). La fuente de verdad del
-> comportamiento es el cambio OpenSpec `landing-una-pagina`. Esto resume el contenido.
+> **Historial 2026-10-10 → 2026-12-20.** Landing de 8 secciones → editor de código → página editorial → una página con selector →
+> tarjetas grandes de color → mensaje desde lo que le pasa a quien entra (`docs/propuesta-mensaje.md`, 2026-11-14) →
+> **rediseño «orgánico y pragmático»** (brief de Juanma del 2026-12-20, más una segunda tanda de cambios del mismo día).
+> La fuente de verdad del comportamiento es el cambio OpenSpec `rediseno-organico`. Esto es el **texto final de cada bloque**:
+> los componentes lo copian tal cual.
 
-**Mensaje:** la persona que entra no busca «un sistema de gestión»: busca dejar de contestar mensajes a la noche, de pasar pedidos a
-una planilla, de esperar a fin de mes para ver los números. Titular: **«Tu negocio, más simple y bajo control.»** (2026-11-15; lo que gana el cliente: tiempo, comodidad y control) No habla solo de
-negocios: Juanma aplica a todo lo que se pueda mejorar. El lema del manual, **«Un solo proveedor, todo el sistema.»**, va en el pie.
+**Posicionamiento:** Juanma **no es «el del turnero»**. Resuelve cualquier cosa que un negocio o una empresa hoy haga a mano, del
+comercio de barrio a la empresa con cientos de empleados. Ningún servicio puntual domina la página. Una persona de oficio, no una
+agencia: la carta de un profesional de confianza que además es muy bueno, no una landing de SaaS.
 
-**Posicionamiento:** una persona de oficio, no una agencia. Armo lo que ven los clientes y lo que ve quien lo maneja: la web, el
-sistema y los números. Hablás directo con quien lo construye.
+**Una sola acción: WhatsApp.** El mismo botón lima, con el mismo estilo, en la barra, el hero, el cierre de casos, «Por dónde
+empezar» y el cierre, más el flotante del celular. Instagram, LinkedIn y el mail van solo en el pie, en texto chico (el mail,
+además, en el cierre). Sin palabras técnicas: no «dashboards», «plataformas», «soluciones» ni «IA» como gancho; se dice «ver cuánto
+vendiste en el celular», «un asistente que contesta por vos».
 
-**Qué NO dice la web (pedido de Juanma, 2026-11-15):** ningún plazo de respuesta («menos de 24 h»), la ciudad (General Belgrano; a lo sumo «Argentina») ni «consultorios» como público. Tampoco «respondo ni bien lo veo» ni «gratis» / «sin costo»: la plata se habla en la propuesta. Un test lo vigila (`tests/copy.test.mjs`).
+**Orden:** Hero · Lo que cambia · Casos · Por dónde empezar · Quién soy (con «Cómo trabajamos») · Preguntas · Cierre · Pie.
 
-**Modelo de negocio (opción B, elegida por Juanma):** proyectos a medida por etapas, con presupuesto por etapa; **la primera
-charla no tiene costo**; después del proyecto, **plan mensual de soporte y mejoras** (sin precio en la web, todo a presupuesto).
+### Barra
+Logo a la izquierda. Enlaces de texto: **Casos · Quién soy · Preguntas**. A la derecha el botón **«Escribime»** (WhatsApp, mensaje
+base). Sin números ni progreso. Por debajo de 768 px quedan el logo y «Escribime».
 
-| Sección | Contenido |
+### Hero
+- **H1:** «Dejá de hacer a mano lo que puede hacerse solo.» (la itálica de acento, una sola vez en toda la página, va acá.)
+- **Bajada:** «Soy Juanma. Hace más de 7 años armo sistemas para empresas grandes. Ahora hago lo mismo para negocios como el tuyo:
+  turnos, pedidos, consultas y números, ordenados y funcionando solos.» (No se nombra ninguna empresa hasta que Juanma lo confirme.)
+- **Botón (WhatsApp, mensaje base):** «Contame qué hacés a mano →»
+- **Link de texto, no botón:** «o mirá un caso real ↓» → `#casos`
+- **Línea chica:** «Trabajo para todo el país, 100% remoto. Te atiendo yo, no un call center. La primera charla es gratis.» (Sin ciudad.)
+- **Foto de Juanma** a la derecha (arriba y chica en el celular), con bordes suaves, sin círculo. Opcional: sin foto el hero queda en una columna. Se toma de `web/src/assets/juanma/hero.*` (optimizada) o, si no está, de `web/public/juanma-hero.jpg`.
+
+### Lo que cambia en el día a día (`#lo-que-cambia`)
+**H2:** «Lo que cambia en el día a día». **Subtítulo:** «Del comercio de barrio a la empresa con cientos de empleados. Si hoy lo hacés a mano, se puede automatizar.»
+
+Cinco filas «Hoy» / «Con un sistema», separadas por líneas finas, sin tarjetas, íconos ni botones por fila:
+
+| Hoy | Con un sistema |
 |---|---|
-| Hero | Barra y hero en pino. «Tu negocio, más simple / y *bajo control*.» y, debajo, **la bajada en un solo párrafo** (vuelta al texto de antes, 2026-11-17; sin etiquetas): «Armo soluciones a medida: sistemas de gestión, bots con inteligencia artificial, webs y tableros con tus datos. Para que ahorres tiempo, trabajes más cómodo y sepas en todo momento qué pasa en tu negocio.» Después, los botones «Charlemos» (lima) y «Ver lo que armé» (secundario, lleva a #casos), tres **beneficios** con un tilde lima («Ahorrás tiempo» · «Trabajás más cómodo» · «Sabés qué pasa en tu negocio»), la etiqueta «O escribime directo» con los **cuatro canales** en pastillas (componente `Redes`, mismo orden que en Contacto y el pie) y la línea de confianza sin caja: «Más de 7 años armando sistemas · Trabajo en forma remota en todo el país». A la derecha, **el carrusel «Lo que puedo armar»** (`CarruselHero.astro`, columna `--ancho-marcos`; en celular, debajo del texto a ancho completo): seis diapositivas, cada una una tarjeta crema con una ilustración de interfaz HTML/CSS decorativa (`aria-hidden`, sin números ni nombres de personas), el nombre en serif y una línea. 1) **Turnos online** — «Tus clientes eligen el horario solos.» (lista «Agenda de hoy» con `09:00`, `10:30`, `16:00` y «Confirmado» en lima en la segunda); 2) **Bots con inteligencia artificial** — «Contestan las consultas por vos.» (chat «¿Te queda en talle 40?» / «¡Sí! ¿Te lo reservo?»); 3) **Sistemas de gestión** — «Clientes, pedidos y stock en un solo lugar.» (tabla Remera / Buzo / Campera con «Hay stock», «Quedan pocos», «Sin stock»); 4) **Tableros con tus datos** — «Ves qué funciona y qué no.» («Ventas del mes», línea ascendente con punto lima, sin números en los ejes); 5) **Webs y tiendas online** — «Pensadas para que te escriban y te compren.» (mini página con dos productos y botón «Comprar»); 6) **Portales y plataformas** — «Cada usuario entra con su cuenta.» (avatar sin cara, «Mi cuenta» y pestañas «Inicio» / «Mis datos» / «Mensajes»). Debajo, seis puntos («Ir a la diapositiva N», 44 px táctiles) y el botón «Pausar» / «Reanudar» (`aria-pressed`). **Movimiento (WCAG 2.2.2):** avanza solo cada 5 s en bucle; se pausa con el mouse encima, con foco de teclado adentro, al tocar y con el botón; con `prefers-reduced-motion` arranca en pausa y sin animación. Sin JavaScript es una pista que se desliza (scroll-snap) y los controles se ocultan. Reemplaza al panel «Hoy en tu negocio» y sus chips (pedido de Juanma, 2026-11-17: el panel ponía una sola solución como principal). El collage de capturas de Oral y Staffy y su pie salieron del hero (las capturas están en «Cosas que armé»). La firma y `hola_mundo()` salieron del hero (la firma vive en la nota de Juanma). |
-| Cosas que armé | Tres tarjetas en una fila (Oral, Staffy y «El próximo puede ser el tuyo»). **Cada caso se titula por el resultado** (campo `resultado`): «Los pacientes reservan solos.» (Oral) y «Candidatos filtrados con IA.» (Staffy); el nombre del cliente va en una **pastilla** (`--fs-small`, peso 800, fondo del color del texto al 12 %) y, a la derecha, un botón chico «Visitar el sitio ↗» (`.boton.sec`, con `aria-label` «Visitar el sitio de {nombre} (se abre en otra pestaña)»). Orden de la tarjeta: captura, pastilla y botón, resultado (`h3`), última parte y «Ver más» (siempre al pie; las tarjetas tienen la misma altura). **Primero el trabajo:** las capturas reales van arriba y grandes (escritorio a todo el ancho de la tarjeta, celu encima). **Los dos casos tienen el mismo formato (2026-11-17):** dos partes con los mismos rótulos, «Qué es» (oculta en «Ver más») y «Qué armé» (el panel visible), de largo parecido (tres renglones en escritorio). Testimonio y video son opcionales: aparecen solo si el caso los trae (hoy no hay datos). Contenido: **Oral** (eje: autogestión de pacientes): *Qué es* — «Un consultorio odontológico que coordinaba los turnos por mensaje de texto y con una agenda en papel.»; *Qué armé* — «Una web donde los pacientes reservan solos, con confirmación y recordatorio por mail, y un panel para el consultorio.» **Staffy**: *Qué es* — «Un portal de empleo para profesionales IT que conecta personas con empresas de Latinoamérica y Estados Unidos.»; *Qué armé* — «El portal completo: lo que ven los candidatos, el panel de cada empresa, un filtro de candidatos con inteligencia artificial y avisos por mail.» La grilla «Y otras cosas que armé» (`proyectos.ts`) sigue vacía y oculta. |
-| Todo conectado | Entre «Cosas que armé» y «Qué resuelvo» (`#conectado`). Título en dos renglones: «Lo que necesitás, / todo conectado en *un solo lugar*.» Grilla bento 2×2 (7fr + 5fr, 5fr + 7fr) de cuatro tarjetas de color, cada una con una **ilustración de interfaz en HTML/CSS** arriba (decorativa) y el título y una línea abajo: *Turnos online* (pino; «Tus clientes eligen día y horario solos.»; mini calendario lun–vie con un día en lima, tres horarios y la notificación «✓ Turno confirmado»), *Bots con inteligencia artificial* (salvia; «Contestan las consultas aunque estés ocupado.»; chat con «¿Hacen envíos al interior?» y «¡Sí, a todo el país! ¿Querés que te pase precios y medios de pago?» (sin hablar de turnos, para que no repita la tarjeta de arriba)), *Sistemas de gestión* (papel; «Clientes, pedidos y stock en un solo lugar.»; tabla de tres pedidos —Entregado, En camino, Nuevo—) y *Tableros con tus datos* (musgo hondo; «Ves qué funciona y qué no, al día.»; seis barras, la última en lima, y la notificación «Actualizado hoy»). Debajo, a la izquierda, el enlace «¿Lo tuyo es otra cosa? Contámelo» a `#contacto`. Sin cifras ni nombres de personas. Idea tomada de Tiendanube. |
-| Qué resuelvo | Título «¿Te suena *alguna* de estas?» (sin bajada; absorbe a la antigua sección «¿Te suena?», fusionada el 2026-11-15) y 6 tarjetas: **arriba el problema** y **abajo, en un panel propio, la solución** (nombre y una línea) con «Esto me pasa →» a WhatsApp con el problema ya escrito. Las seis, en orden: *Te escriben y te llaman todo el día* (Turnos y pedidos online), *Respondés las mismas preguntas una y otra vez* (Bots con inteligencia artificial), *Todo vive en planillas, cuadernos y chats* (Sistemas de gestión), *Tenés datos y no sabés qué hacer con ellos* (Tableros con tus datos), *Tu web no te trae clientes* (Webs, apps y plataformas) y *Lo tuyo no está en la lista* (Contame la idea). Fuente: `web/src/data/temas.ts`. Entra en una pantalla. |
-| Una nota de Juanma | Entre «Qué resuelvo» y «Cómo trabajo» (`#nota`, título solo para lector de pantalla). Columna angosta, sin caja, con la firma y «Juanma» al final. Texto: «Hola, soy Juanma. / Soy ingeniero de datos y desarrollador. Hace más de 7 años que trabajo en sistemas con una idea simple: crear soluciones útiles, que le ahorren tiempo y dinero a cualquier tipo de negocio. / Me escriben cosas como «quiero un sistema para los turnos», «quiero un bot que conteste los mensajes» o «tengo un montón de datos y no sé qué hacer con ellos». Casi siempre la respuesta es la misma: se puede hacer. / Trabajo de punta a punta: entiendo cómo funciona tu negocio hoy, te propongo qué armar y cómo mejorarlo, y lo dejo andando. Al principio es una inversión; con el tiempo se nota en el día a día: más orden, menos trabajo a mano, más control y más ahorro. / Si hay algo en tu negocio que querés mejorar, escribime y lo vemos.» (cada `//` es un párrafo). Escrita con las palabras de Juanma del chat: pendiente que la revise. |
-| Cómo trabajo | Título «Cómo trabajo.», sin intro. Charla («Me contás qué necesitás y cómo trabajás hoy. No hace falta que sepas de tecnología.») · Propuesta («Te paso por escrito qué armaría, en qué orden y cuánto sale.») · Desarrollo («Lo armo por etapas. Lo vas viendo funcionar antes del final.») · Soporte («Te lo dejo andando y te enseño a usarlo. Si querés, sigo con soporte y mejoras todos los meses.»), y «Lo que hago» / «Lo que no hago». |
-| Preguntas | «Preguntas que me hacen siempre.» Acordeón de `<details>` (todo cerrado, sin JavaScript, sin animación), en una columna de lectura, sin cajas: *¿Cuánto sale?* · *¿Tengo que saber de tecnología?* · *Ya uso planillas o un sistema. ¿Hay que tirar todo?* · *¿Qué pasa cuando está terminado?* · *¿Trabajás con gente de cualquier parte del país?* Responde las dudas antes de que las hagan; sin cifras ni precios. |
-| Contacto | «Contame qué *necesitás*.», «Escribime y lo charlamos. Con un mensaje alcanza.» y los **cuatro canales juntos** como tarjetas iguales (componente `Redes`, variante `tarjetas`; 2×2 en celu, una fila desde 64 rem): WhatsApp en lima («Es lo más rápido.»), Instagram («Lo que voy armando.»), LinkedIn («Mi recorrido.») y Mail («Si preferís escribir con calma.»), las tres últimas en salvia. Sin el texto «yo» ni la firma: pasaron a la nota de Juanma (2026-11-15). Se sacó la línea que rotaba. Pie: lema del manual, los mismos cuatro canales en pastillas y «Argentina · 100% remoto · año». Contacto + pie entran en una pantalla. |
+| Contestás WhatsApp a cualquier hora para dar turnos o tomar pedidos. | Tus clientes reservan o piden solos y a vos te llega todo ordenado. |
+| Respondés las mismas preguntas todos los días. | Un asistente las contesta por vos, aunque estés ocupado. |
+| Stock, pedidos, presupuestos y papeles viven en cuadernos y planillas. | Todo en un solo lugar, y lo que se repite se genera solo. |
+| Sabés cuánto ganaste recién a fin de mes, haciendo cuentas. | Lo ves en el celular cuando quieras. |
+| En tu empresa, alguien pierde horas por semana armando reportes y cruzando planillas. | Los reportes se arman solos y llegan a quien los necesita. |
 
-**Barra:** pino a ancho completo, logo `<jm>` en crema (ícono `</j>` en el celular), índice numerado 01–04 con tramos de progreso, y
-«Charlemos» en lima (la puerta de entrada, siempre a mano; sin hablar de plata). Los capítulos son 01 Casos (su tramo cubre también «Todo conectado») · 02 Qué resuelvo (su tramo cubre también la nota) · 03 Cómo trabajo (su tramo sigue también «Preguntas») · 04 Contacto.
+Debajo (se recomienda sacarla porque el subtítulo ya lo dice; se decide viéndola en pantalla): «¿Lo tuyo es otra cosa? Si hoy lo
+hacés a mano, casi seguro que se puede automatizar. [Contámelo](WhatsApp).»
 
-**Orden de la página (2026-11-15):** promesa → prueba → oferta → proceso → dudas → acción: Hero · Cosas que armé · Todo conectado · Qué resuelvo · Una nota de Juanma · Cómo trabajo · Preguntas · Contacto. La prueba va temprano y la acción es una sola, repetida: escribir por WhatsApp.
+### Casos (`#casos`)
+**H2:** «Cosas que ya están funcionando». **Subtítulo:** «Dos ejemplos de cosas muy distintas. Lo tuyo puede ser otra cosa.»
 
-**Botón flotante de WhatsApp (solo celular y tablet, menos de 64 rem):** pastilla lima abajo a la derecha que aparece al pasar el hero y se esconde cuando Contacto o el pie están a la vista. Sin JavaScript queda siempre visible.
+Un bloque ancho por caso, uno debajo del otro, con la captura real grande (escritorio y celular superpuesto) y el texto **Antes →
+Qué armé → Qué cambió**, todo visible, sin «Ver más». Título del caso por el resultado (`resultado`). Nombre del cliente en texto
+chico y enlace de texto al sitio («oral.com.ar ↗»). Ninguno se presenta como producto.
 
-**WhatsApp:** cada tarjeta manda su problema ya escrito (fuente: `web/src/data/temas.ts`). El mensaje base, fuera de las tarjetas, termina
-abierto para que la persona siga con su caso: «Hola Juanma, vi tu web. Hoy hago esto a mano: ».
+- **Oral Odontología Familiar** (oral.com.ar) — *Los pacientes reservan solos.*
+  - **Antes:** los turnos se coordinaban por mensaje de texto y con una agenda en papel.
+  - **Qué armé:** una web donde los pacientes eligen día y horario solos, con confirmación y recordatorio por mail, lista de espera y un panel para que el consultorio cargue su disponibilidad.
+  - **Qué cambió:** `[[FALTA: dato real]]` (solo se muestra si Juanma lo carga).
+  - **Testimonio:** `[[FALTA: frase de la odontóloga]]` (solo si lo carga).
+- **Staffy** (jobs.wearestaffy.com) — *Los candidatos llegan ya filtrados.*
+  - **Antes:** las búsquedas y los candidatos se manejaban a mano, entre mails y planillas. (Texto de Juanma, 2026-12-20; confirmar que es exacto.)
+  - **Qué armé:** una web donde las empresas publican sus búsquedas y los candidatos se postulan. El sistema hace un primer filtro solo y manda los mails automáticamente, así el equipo solo revisa a los que valen la pena.
+  - **Qué cambió** y **testimonio:** igual que en Oral.
 
-**Sin adornos:** no hay etiquetas sobre los títulos, líneas finas ni cajas definidas por un borde; las superficies se definen
-por su relleno. Titulares de dos renglones o menos desde 768 px. Nada que se lea baja de 13 px. La lima queda para los botones principales, la tarjeta de WhatsApp, el botón de «El próximo», el botón flotante de WhatsApp, una `m` del patrón, los tildes de los beneficios del hero y los detalles de las ilustraciones (pastilla «Confirmado», punto del gráfico, punto activo del carrusel), más los estados de foco y hover.
+**Cierre:** «El próximo puede ser el tuyo.» + botón «Contame qué hacés a mano →».
+
+### Por dónde empezar (`#empezar`, fondo pino; la única sección comercial)
+- **Etiqueta chica:** «Primer paso»
+- **H2:** «Una charla de 30 minutos, sin costo»
+- **Texto:** «Me contás cómo funciona tu negocio hoy y qué te está comiendo tiempo. Te digo qué automatizaría primero, cómo lo haría y cuánto saldría aproximadamente. Si no tiene sentido hacer nada, también te lo digo.»
+- **Lista con guiones:** Sin compromiso y sin vueltas · Sin palabras técnicas · Te llevás un plan claro, aunque no trabajemos juntos
+- **Botón (WhatsApp, mensaje de la charla):** «Quiero mi charla →» — mensaje: «Hola Juanma, quiero la charla de 30 minutos. Mi negocio es: »
+- Sin precios ni planes.
+
+### Quién soy (`#quien-soy`)
+**H2:** «Hola, soy Juanma». Carta en columna de lectura, con la foto de Juanma a un lado (opcional) y la firma al final
+(`alt="Firma de Juanma"`):
+
+> Soy ingeniero de datos y desarrollador. Antes de trabajar por mi cuenta pasé años en empresas grandes, armando los sistemas que ordenan negocios que mueven miles de operaciones por día.
+>
+> Hoy uso esa experiencia para negocios como el tuyo. Me escriben cosas como «quiero que los turnos se den solos», «estoy todo el día contestando lo mismo» o «no sé cuánto estoy ganando». Casi siempre la respuesta es la misma: se puede, y no hace falta que sepas nada de tecnología.
+>
+> Trabajo de punta a punta y te hablo en criollo. Te digo qué conviene hacer, qué no y cuánto sale, por escrito y antes de empezar. Y cuando termino, no desaparezco.
+>
+> Si hay algo en tu negocio que hoy hacés a mano, escribime y lo vemos.
+
+**H3 «Cómo trabajamos»,** tres pasos en una fila de texto, sin números gigantes ni cajas:
+1. **Charlamos.** Me contás cómo trabajás hoy. La primera charla es gratis.
+2. **Te paso una propuesta por escrito.** Qué armaría, en qué orden y cuánto sale.
+3. **Lo armo por etapas y te lo dejo andando.** Lo vas viendo funcionar antes del final y, si querés, sigo con soporte todos los meses.
+
+### Preguntas (`#preguntas`)
+**H2:** «Preguntas que me hacen siempre». `<details>` nativo, todo cerrado, líneas finas.
+- **¿Cuánto sale?** Depende de lo que necesites: puede ser algo chico que se resuelve en días o un sistema completo. Primero charlamos (gratis), y después te paso una propuesta por escrito, por etapas, con el precio de cada una.
+- **¿Tengo que saber de tecnología?** No. Te lo explico en criollo, te enseño a usarlo y quedo disponible para lo que necesites.
+- **Ya uso planillas o un sistema. ¿Hay que tirar todo?** No. Casi siempre se puede aprovechar lo que ya tenés y conectarlo o mejorarlo de a poco.
+- **¿Qué pasa si después algo no anda?** Lo arreglo. Podés sumar un abono mensual de soporte y mejoras, así no quedás colgado nunca.
+- **¿Trabajás con gente de cualquier parte del país?** Sí, todo es remoto. Charlamos por videollamada o WhatsApp.
+- **¿Cuánto tarda?** Desde unos días para algo puntual hasta algunas semanas para un sistema completo. Los plazos van en la propuesta.
+
+### Cierre (`#contacto`, fondo pino, centrado)
+**H2:** «¿Qué hacés hoy a mano?» · **Texto:** «Contámelo en un mensaje y te digo cómo lo resolvería. Sin compromiso.» · **Botón (WhatsApp, mensaje base):** «Escribime por WhatsApp →» · **Debajo, chico:** «¿Preferís mail?» + el mail.
+
+### Pie
+Una línea: logo chico · «Un solo proveedor, todo el sistema.» · Instagram · LinkedIn · Mail (texto) · «Argentina · 100% remoto · © {año}».
+
+### 404
+Un solo botón («Volver al inicio») y un enlace de texto a WhatsApp.
+
+**WhatsApp:** número y mensajes en `web/src/lib/whatsapp.ts` (`base` y `charla`). El mensaje base termina abierto para que la
+persona siga con su caso: «Hola Juanma, vi tu web. Hoy hago esto a mano: ». **Botón flotante (solo celular y tablet):** botón chico
+lima abajo a la derecha, aparece al pasar el hero y se esconde con el cierre y el pie.
+
+**Lo que NO dice la web:** ningún plazo de respuesta, la ciudad ni «consultorios» como público (pedido del 2026-11-15, sigue
+vigente). Cambió el 2026-12-20: la charla «sin costo» y «Primero charlamos (gratis)» sí se dicen, a pedido expreso de Juanma;
+sigue sin haber precios ni planes con monto.
+
+**Pendientes de datos** (se completan en `docs/pendientes-juanma.md`; nada se publica a medias): foto(s) de Juanma, si se puede nombrar
+a una empresa grande, cifras reales y testimonios de Oral y Staffy, el «Antes» de Staffy, si cuenta que el primer sistema fue para su
+hermana, y el mail con dominio propio.
 
 ## Migración del contenido actual
 
-Se lleva **casi todo** lo del `index.html` actual. Cambia la voz, no la sustancia.
+Se llevó **casi todo** lo del `index.html` viejo. Cambia la voz, no la sustancia. Dónde quedó cada cosa en la web de hoy (rediseño del 2026-12-20):
 
-| Hoy | Va a |
+| Antes | Ahora |
 |---|---|
-| Hero «control y previsibilidad» | Bajada del hero y el «qué te ahorra» de cada servicio |
-| Resultados: seguimiento diario, proceso estandarizado, decisión informada | 2. Qué hago → «Dashboards y análisis» |
-| Soluciones: reportería, integración de fuentes, alertas | 2. Qué hago → «Dashboards y análisis». Cada «Aplicable cuando…» se vuelve pregunta: «¿Armás el reporte a mano todos los lunes?» |
-| Método de 4 pasos | 6. Cómo trabajo |
-| Experiencia: Mercado Libre · Cencosud · Ualá · Naranja X | **No va.** Decisión de Juanma: no se nombran. |
-| Sobre mí + «convertir datos dispersos en un sistema de gestión confiable» | 7. Hola, soy Juanma, reescrito |
-| Contacto: mail, WhatsApp, LinkedIn | 8. Contacto + formulario |
-| «Respuesta en menos de 24h hábiles» | (quitado el 2026-11-15: no se promete un plazo) |
+| Hero «control y previsibilidad» | Bajada del hero y la tabla «Lo que cambia en el día a día» |
+| Resultados y soluciones (seguimiento diario, reportería, integración de fuentes, alertas) | Filas «Lo que cambia»: cuánto ganaste a fin de mes, reportes que se arman solos, todo en un solo lugar |
+| Método de 4 pasos | «Cómo trabajamos», tres pasos de texto dentro de «Quién soy» |
+| Experiencia: Mercado Libre · Cencosud · Ualá · Naranja X | **No va.** No se nombran empresas hasta que Juanma lo confirme (hoy: «empresas grandes») |
+| Sobre mí + «convertir datos dispersos en un sistema de gestión confiable» | «Hola, soy Juanma» (la carta, `#quien-soy`) |
+| Contacto: mail, WhatsApp, LinkedIn | WhatsApp en todos los botones; Instagram, LinkedIn y mail en el pie; el mail también en el cierre |
+| «Respuesta en menos de 24h hábiles» | Quitado el 2026-11-15: no se promete un plazo |
 | Footer «Buenos Aires, Argentina» | «Argentina · 100% remoto» |
 
 ## Plantilla de caso (`web/src/content/casos/<id>.md`)
 
-Un caso = un archivo + sus capturas. El esquema está en `web/src/content.config.ts` y **falla el build** si falta un campo.
+Un caso = un archivo + sus capturas. El esquema está en `web/src/content.config.ts` y **falla el build** si falta un campo obligatorio.
 
 ```yaml
 nombre: "Oral Odontología Familiar"
 url: "https://oral.com.ar"              # sitio real; abre en otra pestaña
-partes:                                  # todos los casos: «En detalle» (en «Ver más») y «Qué armé» (la que se destaca, un resumen corto)
-  - titulo: "En detalle"
-    texto: "Un consultorio odontológico que coordinaba los turnos por mensaje de texto y con una agenda en papel."
-  - titulo: "Qué armé"
-    texto: "Una web donde los pacientes reservan solos, con confirmación y recordatorio por mail, y un panel para el consultorio."
-capturas:                                # reales; vacío = placeholder visible [[FALTA]]
-  - src: "../../assets/oral-turnos.png"
-    alt: "Pantalla de reserva de turnos de Oral"   # obligatorio
-    marco: celu                          # celu | ventana (marco decorativo)
+resultado: "Los pacientes reservan solos."   # título del caso (h3)
+antes: "Los turnos se coordinaban por mensaje de texto y con una agenda en papel."   # opcional
+queArme: "Una web donde los pacientes eligen día y horario solos, con confirmación y recordatorio por mail, lista de espera y un panel para que el consultorio cargue su disponibilidad."   # obligatorio
+queCambio: "…"                           # opcional: un dato real que Juanma confirme; si falta, no se muestra
+testimonio: { texto: "…", autor: "…", rol: "…" }   # opcional
+capturas:                                # reales; vacío = placeholder visible en desarrollo
+  - src: "../../assets/casos/oral-escritorio.png"
+    alt: "Portada de oral.com.ar con el botón para reservar un turno"   # obligatorio
+    marco: ventana                       # celu | ventana (marco decorativo)
 orden: 1
 publicado: true                          # false = no aparece
 ```
 
 Reglas: solo lo que Juanma contó; sin métricas, ahorros ni testimonios que no estén confirmados; capturas sin datos
 de personas (anonimizar antes de subir). `npm run build` lista en consola las capturas que faltan (`[FALTA] captura de …`).
-Agregar un caso nuevo = crear su archivo; aparece como una tarjeta más, sin tocar componentes.
+Agregar un caso nuevo = crear su archivo; aparece como un bloque más, sin tocar componentes. Todo el texto del caso se ve
+a la vez (sin «Ver más»); las partes sin dato no se dibujan en producción.
 
 ## SEO y metadatos
 
-- Title home: «Juan Martín Almada Ortiz · Sistemas a medida» (≤ 60 caracteres).
-- Description: «Sistemas a medida, bots con inteligencia artificial, webs y tableros con tus datos. Para que tu negocio sea más simple y esté bajo control.» (≤ 155 caracteres).
-- OG image propia por página (1200×630), con la marca.
+- Title home: «Juanma Almada · Sistemas para que tu negocio funcione solo» (≤ 60 caracteres).
+- Description: «Turnos online, asistentes que contestan por vos y tus números en el celular, hechos a medida por un ingeniero de datos. Todo el país, 100% remoto.» (≤ 160 caracteres; la del brief era más larga y se acortó).
+- Canónico a `https://juanmalmada.com/`; la 404 va con `noindex` y sin canónico.
+- `sitemap-index.xml` (con `@astrojs/sitemap`, sin la 404) y `robots.txt` con la línea `Sitemap:`.
+- JSON-LD `ProfessionalService` en la home (nombre, url, `areaServed` AR, teléfono y `sameAs` con Instagram y LinkedIn, todo desde `sitio.ts`).
+- OG image 1200×630: hoy `og-default.png` de la marca (todavía con el diseño viejo); la nueva, con el logo, el titular y la foto, queda pendiente (ver `docs/pendientes-juanma.md`).
+
+**«Sin compromiso»** va solo en «Por dónde empezar» y en el cierre; en el resto de la página no se repite (2026-12-20).
